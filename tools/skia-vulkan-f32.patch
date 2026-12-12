@@ -1,0 +1,595 @@
+diff --git c/src/gpu/ganesh/GrColor.h w/src/gpu/ganesh/GrColor.h
+index 2e18066..2b2f310 100644
+--- c/src/gpu/ganesh/GrColor.h
++++ w/src/gpu/ganesh/GrColor.h
+@@ -9,6 +9,8 @@
+ #define GrColor_DEFINED
+ 
+ #include "include/core/SkColor.h"
++
++#include <cmath>
+ #include "include/gpu/ganesh/GrTypes.h"
+ #include "src/core/SkColorData.h"
+ #include "src/core/SkColorPriv.h"
+@@ -74,7 +76,13 @@ static inline float GrNormalizeByteToFloat(uint8_t value) {
+ /** Used to pick vertex attribute types. */
+ static inline bool SkPMColor4fFitsInBytes(const SkPMColor4f& color) {
+     // Might want to instead check that the components are [0...a] instead of [0...1]?
+-    return color.fitsInBytes();
++    if (!color.fitsInBytes()) return false;
++    // OmaVector: bytes hold only colours already on the 8-bit grid. A float
++    // target in linear light otherwise loses most precision in dark colours.
++    for (float v : color.array()) {
++        if (std::abs(v * 255.f - std::round(v * 255.f)) > 1e-3f) return false;
++    }
++    return true;
+ }
+ 
+ static inline uint64_t SkPMColor4f_toFP16(const SkPMColor4f& color) {
+diff --git c/src/gpu/ganesh/geometry/GrAAConvexTessellator.cpp w/src/gpu/ganesh/geometry/GrAAConvexTessellator.cpp
+index 102399f..4ab9e50 100644
+--- c/src/gpu/ganesh/geometry/GrAAConvexTessellator.cpp
++++ w/src/gpu/ganesh/geometry/GrAAConvexTessellator.cpp
+@@ -161,6 +161,8 @@ void GrAAConvexTessellator::rewind() {
+     fNorms.clear();
+     fCurveState.clear();
+     fInitialRing.rewind();
++    fOuterRings[0].rewind();
++    fOuterRings[1].rewind();
+     fCandidateVerts.rewind();
+ #if GR_AA_CONVEX_TESSELLATOR_VIZ
+     fRings.rewind();        // TODO: leak in this case!
+@@ -278,7 +280,7 @@ bool GrAAConvexTessellator::tessellate(const SkMatrix& m, const SkPath& path) {
+         SkASSERT(m.isSimilarity());
+         scaleFactor = m.getMaxScale(); // x and y scale are the same
+         SkScalar effectiveStrokeWidth = scaleFactor * fStrokeWidth;
+-        Ring outerStrokeAndAARing;
++        Ring& outerStrokeAndAARing = fOuterRings[0];
+         this->createOuterRing(fInitialRing,
+                               effectiveStrokeWidth / 2 + kAntialiasingRadius, 0.0,
+                               &outerStrokeAndAARing);
+@@ -315,14 +317,14 @@ bool GrAAConvexTessellator::tessellate(const SkMatrix& m, const SkPath& path) {
+         SkASSERT(m.isSimilarity());
+         scaleFactor = m.getMaxScale(); // x and y scale are the same
+         SkScalar effectiveStrokeWidth = scaleFactor * fStrokeWidth;
+-        Ring outerStrokeRing;
++        Ring& outerStrokeRing = fOuterRings[0];
+         this->createOuterRing(fInitialRing, effectiveStrokeWidth / 2 - kAntialiasingRadius,
+                               coverage, &outerStrokeRing);
+         outerStrokeRing.init(*this);
+-        Ring outerAARing;
++        Ring& outerAARing = fOuterRings[1];
+         this->createOuterRing(outerStrokeRing, kAntialiasingRadius * 2, 0.0f, &outerAARing);
+     } else {
+-        Ring outerAARing;
++        Ring& outerAARing = fOuterRings[1];
+         this->createOuterRing(fInitialRing, kAntialiasingRadius, 0.0f, &outerAARing);
+     }
+ 
+diff --git c/src/gpu/ganesh/geometry/GrAAConvexTessellator.h w/src/gpu/ganesh/geometry/GrAAConvexTessellator.h
+index b16c702..c968c83 100644
+--- c/src/gpu/ganesh/geometry/GrAAConvexTessellator.h
++++ w/src/gpu/ganesh/geometry/GrAAConvexTessellator.h
+@@ -267,6 +267,8 @@ private:
+     SkTDArray<int>        fIndices;
+ 
+     Ring                  fInitialRing;
++    // The stroke and antialiasing rings share the tessellator's scratch lifetime.
++    Ring                  fOuterRings[2];
+ #if GR_AA_CONVEX_TESSELLATOR_VIZ
+     // When visualizing save all the rings
+     SkTDArray<Ring*>      fRings;
+diff --git c/src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.cpp w/src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.cpp
+index 648c325..25e27f1 100644
+--- c/src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.cpp
++++ w/src/gpu/ganesh/ops/AALinearizingConvexPathRenderer.cpp
+@@ -53,6 +53,13 @@
+ #endif
+ 
+ #include <algorithm>
++#include <array>
++#include <cstdlib>
++#include <cstdio>
++#include <list>
++#include <optional>
++#include <unordered_map>
++#include <vector>
+ #include <cstdint>
+ #include <cstring>
+ #include <utility>
+@@ -77,20 +84,121 @@ static const int DEFAULT_BUFFER_SIZE = 100;
+ // the time being, we simply drop back to software rendering above this stroke width.
+ static const SkScalar kMaxStrokeWidth = 20.0;
+ 
++// OmaVector: retain the original analytic AA tessellation for pure translations.
++// Coverage and topology are unchanged; only vertex positions move. CPU-only data
++// has no GPU-context ownership and shares one bounded LRU on each render thread.
++struct ConvexGeometry {
++    SkPath path;
++    std::vector<SkPoint> points;
++    std::vector<SkScalar> coverages;
++    std::vector<int> indices;
++    SkPoint origin;
++    size_t bytes;
++    uint64_t lastUse;
++    int numPts() const { return points.size(); }
++    int numIndices() const { return indices.size(); }
++    SkPoint point(int i) const { return points[i]; }
++    SkScalar coverage(int i) const { return coverages[i]; }
++    int index(int i) const { return indices[i]; }
++};
++using ConvexKey = std::array<uint32_t,12>;
++struct ConvexKeyHash {
++    size_t operator()(const ConvexKey& key) const {
++        size_t h = 0;
++        for (auto v : key) h ^= size_t(v) + 0x9e3779b9 + (h << 6) + (h >> 2);
++        return h;
++    }
++};
++struct ConvexGeometryCache {
++    using Entries = std::list<std::pair<ConvexKey,ConvexGeometry>>;
++    Entries entries;
++    std::unordered_map<ConvexKey,Entries::iterator,ConvexKeyHash> lookup;
++    // Admission records are small and contain no geometry. A changing zoom
++    // must not allocate a tessellation cache for every one-time resolution.
++    std::unordered_map<uint32_t,size_t> recent;
++    static constexpr size_t admissionLimit = 32768;
++    bool worthKeeping(const ConvexKey& key) {
++        const auto hash = ConvexKeyHash{}(key);
++        const auto it = recent.find(key[0]);
++        if (it != recent.end()) {
++            const bool repeated = it->second == hash;
++            it->second = hash;
++            return repeated;
++        }
++        if (recent.size() >= admissionLimit) recent.clear();
++        recent.emplace(key[0],hash);
++        return false;
++    }
++    size_t bytes = 0, hits = 0, misses = 0, evictions = 0;
++    size_t styles[4] = {};
++    uint64_t epoch = 0;
++    static constexpr size_t budget = 128 * 1024 * 1024;
++    const ConvexGeometry* find(const ConvexKey& key, SkPoint origin) {
++        const auto found = lookup.find(key);
++        if (found == lookup.end()) { ++misses; return nullptr; }
++        auto entry = found->second;
++        const auto delta = origin - entry->second.origin;
++        if (std::abs(delta.x()) > 256 || std::abs(delta.y()) > 256) {
++            ++misses;bytes -= entry->second.bytes; entries.erase(entry); lookup.erase(found);
++            return nullptr;
++        }
++        ++hits;entry->second.lastUse=epoch;
++        entries.splice(entries.begin(),entries,entry);
++        return &entries.front().second;
++    }
++    const ConvexGeometry* keep(const ConvexKey& key, const SkPath& path, SkPoint origin,
++                              const GrAAConvexTessellator& tess) {
++        const size_t cost = sizeof(ConvexGeometry) + sizeof(ConvexKey) + 128
++            + path.approximateBytesUsed() + tess.numPts()*(sizeof(SkPoint)+sizeof(SkScalar))
++            + tess.numIndices()*sizeof(int);
++        if (cost > budget) return nullptr;
++        while (!entries.empty() && bytes + cost > budget) {
++            // A sequential working set larger than the budget must retain
++            // its useful prefix instead of evicting every entry before reuse.
++            if (epoch - entries.back().second.lastUse <= 1) return nullptr;
++            ++evictions;bytes -= entries.back().second.bytes;
++            lookup.erase(entries.back().first); entries.pop_back();
++        }
++        ConvexGeometry geometry;
++        geometry.path = path; geometry.origin = origin; geometry.bytes = cost;geometry.lastUse=epoch;
++        geometry.points.reserve(tess.numPts()); geometry.coverages.reserve(tess.numPts());
++        geometry.indices.reserve(tess.numIndices());
++        for (int i=0;i<tess.numPts();++i) {
++            geometry.points.push_back(tess.point(i)); geometry.coverages.push_back(tess.coverage(i));
++        }
++        for (int i=0;i<tess.numIndices();++i) geometry.indices.push_back(tess.index(i));
++        entries.emplace_front(key,std::move(geometry));lookup.emplace(key,entries.begin());bytes += cost;
++        return &entries.front().second;
++    }
++};
++thread_local ConvexGeometryCache gConvexGeometry;
++ConvexKey convex_key(const SkPath& path, const SkMatrix& matrix, SkStrokeRec::Style style,
++                     SkScalar width, SkPaint::Join join, SkScalar miter) {
++    ConvexKey key{};size_t i=0;key[i++]=path.getGenerationID();
++    for (int j=0;j<9;++j) if (j!=SkMatrix::kMTransX && j!=SkMatrix::kMTransY) {
++        const SkScalar v=matrix[j];memcpy(&key[i++],&v,sizeof(v));
++    }
++    key[i++]=uint32_t(style);memcpy(&key[i++],&width,sizeof(width));
++    key[i++]=uint32_t(join);memcpy(&key[i++],&miter,sizeof(miter));
++    return key;
++}
++
+ // extract the result vertices and indices from the GrAAConvexTessellator
+-void extract_verts(const GrAAConvexTessellator& tess,
++template <typename Geometry>
++void extract_verts(const Geometry& tess,
+                    const SkMatrix* localCoordsMatrix,
+                    void* vertData,
+                    const VertexColor& color,
+                    uint16_t firstIndex,
+-                   uint16_t* idxs) {
++                   uint16_t* idxs, SkVector offset = {0,0}) {
+     VertexWriter verts{vertData};
+     for (int i = 0; i < tess.numPts(); ++i) {
++        const auto point = offset.isZero() ? tess.point(i) : tess.point(i) + offset;
+         SkPoint lc;
+         if (localCoordsMatrix) {
+-            lc = localCoordsMatrix->mapPoint(tess.point(i));
++            lc = localCoordsMatrix->mapPoint(point);
+         }
+-        verts << tess.point(i) << color << VertexWriter::If(localCoordsMatrix, lc)
++        verts << point << color << VertexWriter::If(localCoordsMatrix, lc)
+               << tess.coverage(i);
+     }
+ 
+@@ -258,16 +366,43 @@ private:
+         int64_t maxIndices = DEFAULT_BUFFER_SIZE;
+         uint8_t* vertices = (uint8_t*) sk_malloc_throw(maxVertices * vertexStride);
+         uint16_t* indices = (uint16_t*) sk_malloc_throw(maxIndices * sizeof(uint16_t));
++        ++gConvexGeometry.epoch;
++        const bool cacheEnabled = size_t(instanceCount) <= ConvexGeometryCache::admissionLimit
++            && !std::getenv("OMAVECTOR_NO_CONVEX_GEOMETRY_CACHE")
++            && !std::getenv("OMAVECTOR_NO_VECTOR_CACHE");
++        // Rewind retains the tessellator's scratch arrays across compatible paths.
++        // Scratch belongs to this draw preparation and never outlives the batch.
++        std::optional<GrAAConvexTessellator> scratch;
++        const PathData* scratchArgs = nullptr;
++        const bool reuseScratch = !std::getenv("OMAVECTOR_NO_CONVEX_SCRATCH_REUSE");
+         for (int i = 0; i < instanceCount; i++) {
+             const PathData& args = fPaths[i];
+-            GrAAConvexTessellator tess(args.fStyle, args.fStrokeWidth,
+-                                       args.fJoin, args.fMiterLimit);
+ 
+-            if (!tess.tessellate(args.fViewMatrix, args.fPath)) {
+-                continue;
++            ++gConvexGeometry.styles[int(args.fStyle)];
++            const bool retain = cacheEnabled && args.fStyle == SkStrokeRec::kStroke_Style
++                && args.fViewMatrix.isFinite() && !args.fViewMatrix.hasPerspective()
++                && !args.fPath.isVolatile() && args.fPath.countPoints() <= 256;
++            const SkPoint origin = {args.fViewMatrix.getTranslateX(),args.fViewMatrix.getTranslateY()};
++            const auto key = retain ? convex_key(args.fPath,args.fViewMatrix,args.fStyle,
++                args.fStrokeWidth,args.fJoin,args.fMiterLimit) : ConvexKey{};
++            const auto* geometry = retain ? gConvexGeometry.find(key,origin) : nullptr;
++            if (!geometry) {
++                if (reuseScratch && scratchArgs && args.fStyle == scratchArgs->fStyle
++                    && args.fStrokeWidth == scratchArgs->fStrokeWidth
++                    && args.fJoin == scratchArgs->fJoin
++                    && args.fMiterLimit == scratchArgs->fMiterLimit) {
++                    scratch->rewind();
++                } else {
++                    scratch.emplace(args.fStyle, args.fStrokeWidth, args.fJoin, args.fMiterLimit);
++                }
++                scratchArgs = &args;
++                auto& tess = *scratch;
++                if (!tess.tessellate(args.fViewMatrix, args.fPath)) continue;
++                if (retain && gConvexGeometry.worthKeeping(key))
++                    geometry = gConvexGeometry.keep(key,args.fPath,origin,tess);
+             }
+ 
+-            int currentVertices = tess.numPts();
++            int currentVertices = geometry ? geometry->numPts() : scratch->numPts();
+             if (vertexCount + currentVertices > static_cast<int>(UINT16_MAX)) {
+                 // if we added the current instance, we would overflow the indices we can store in a
+                 // uint16_t. Draw what we've got so far and reset.
+@@ -284,7 +419,7 @@ private:
+                 }
+                 vertices = (uint8_t*) sk_realloc_throw(vertices, maxVertices * vertexStride);
+             }
+-            int currentIndices = tess.numIndices();
++            int currentIndices = geometry ? geometry->numIndices() : scratch->numIndices();
+             if (indexCount + currentIndices > maxIndices) {
+                 maxIndices = std::max(indexCount + currentIndices, maxIndices * 2);
+                 if (maxIndices * sizeof(uint16_t) > SK_MaxS32) {
+@@ -304,7 +439,10 @@ private:
+                 localCoordsMatrix = &ivm;
+             }
+ 
+-            extract_verts(tess, localCoordsMatrix, vertices + vertexStride * vertexCount,
++            if (geometry) extract_verts(*geometry, localCoordsMatrix, vertices + vertexStride * vertexCount,
++                          VertexColor(args.fColor, fWideColor), vertexCount, indices + indexCount,
++                          origin - geometry->origin);
++            else extract_verts(*scratch, localCoordsMatrix, vertices + vertexStride * vertexCount,
+                           VertexColor(args.fColor, fWideColor), vertexCount, indices + indexCount);
+             vertexCount += currentVertices;
+             indexCount += currentIndices;
+@@ -314,6 +452,7 @@ private:
+         }
+         sk_free(vertices);
+         sk_free(indices);
++        if (std::getenv("OMAVECTOR_TRACE_CONVEX_CACHE")) fprintf(stderr,"convex-cache hits=%zu misses=%zu evictions=%zu entries=%zu bytes=%zu styles=%zu,%zu,%zu,%zu\n",gConvexGeometry.hits,gConvexGeometry.misses,gConvexGeometry.evictions,gConvexGeometry.entries.size(),gConvexGeometry.bytes,gConvexGeometry.styles[0],gConvexGeometry.styles[1],gConvexGeometry.styles[2],gConvexGeometry.styles[3]);
+     }
+ 
+     void onExecute(GrOpFlushState* flushState, const SkRect& chainBounds) override {
+diff --git c/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.cpp w/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.cpp
+index 5f04c82..61f1f9e 100644
+--- c/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.cpp
++++ w/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.cpp
+@@ -4,6 +4,7 @@
+  * Use of this source code is governed by a BSD-style license that can be
+  * found in the LICENSE file.
+  */
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelper.h"
+ 
+ #include "include/private/SkTo.h"
+@@ -79,7 +80,7 @@ GrProcessorSet::Analysis GrSimpleMeshDrawOpHelper::finalizeProcessors(
+     auto result = this->finalizeProcessors(caps, clip, clampType, geometryCoverage, &color);
+     color.isConstant(geometryColor);
+     if (wideColor) {
+-        *wideColor = !geometryColor->fitsInBytes();
++        *wideColor = !SkPMColor4fFitsInBytes(*geometryColor);
+     }
+     return result;
+ }
+diff --git c/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp w/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp
+index 8f9bc27..58732dd 100644
+--- c/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp
++++ w/src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.cpp
+@@ -5,6 +5,7 @@
+  * found in the LICENSE file.
+  */
+ 
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/ops/GrSimpleMeshDrawOpHelperWithStencil.h"
+ 
+ #include "src/gpu/ganesh/GrProcessorAnalysis.h"
+@@ -33,7 +34,7 @@ GrProcessorSet::Analysis GrSimpleMeshDrawOpHelperWithStencil::finalizeProcessors
+     auto result = this->finalizeProcessors(caps, clip, clampType, geometryCoverage, &color);
+     color.isConstant(geometryColor);
+     if (wideColor) {
+-        *wideColor = !geometryColor->fitsInBytes();
++        *wideColor = !SkPMColor4fFitsInBytes(*geometryColor);
+     }
+     return result;
+ }
+diff --git c/src/gpu/ganesh/ops/LatticeOp.cpp w/src/gpu/ganesh/ops/LatticeOp.cpp
+index 1373396..a947933 100644
+--- c/src/gpu/ganesh/ops/LatticeOp.cpp
++++ w/src/gpu/ganesh/ops/LatticeOp.cpp
+@@ -4,6 +4,7 @@
+  * Use of this source code is governed by a BSD-style license that can be
+  * found in the LICENSE file.
+  */
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/ops/LatticeOp.h"
+ 
+ #include "include/core/SkAlphaType.h"
+@@ -246,7 +247,7 @@ public:
+                                                  GrProcessorAnalysisCoverage::kNone,
+                                                  &analysisColor);
+         analysisColor.isConstant(&fPatches[0].fColor);
+-        fWideColor = !fPatches[0].fColor.fitsInBytes();
++        fWideColor = !SkPMColor4fFitsInBytes(fPatches[0].fColor);
+         return result;
+     }
+ 
+diff --git c/src/gpu/ganesh/ops/PathTessellateOp.h w/src/gpu/ganesh/ops/PathTessellateOp.h
+index 5dab90f..b281a24 100644
+--- c/src/gpu/ganesh/ops/PathTessellateOp.h
++++ w/src/gpu/ganesh/ops/PathTessellateOp.h
+@@ -14,6 +14,7 @@
+ #include "include/private/gpu/ganesh/GrTypesPriv.h"
+ #include "src/core/SkArenaAlloc.h"
+ #include "src/core/SkColorData.h"
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/GrCaps.h"
+ #include "src/gpu/ganesh/GrPaint.h"
+ #include "src/gpu/ganesh/GrProcessorSet.h"
+@@ -62,7 +63,7 @@ private:
+             , fProcessors(std::move(paint))
+             , fShaderMatrix(viewMatrix) {
+         SkASSERT(!path.isInverseFillType());
+-        if (!this->headDraw().fColor.fitsInBytes()) {
++        if (!SkPMColor4fFitsInBytes(this->headDraw().fColor)) {
+             fPatchAttribs |= PatchAttribs::kWideColorIfEnabled;
+         }
+         this->setBounds(drawBounds, HasAABloat::kNo, IsHairline::kNo);
+diff --git c/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp w/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp
+index b006cba..06f67da 100644
+--- c/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp
++++ w/src/gpu/ganesh/ops/QuadPerEdgeAA.cpp
+@@ -4,6 +4,7 @@
+  * Use of this source code is governed by a BSD-style license that can be
+  * found in the LICENSE file.
+  */
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/ops/QuadPerEdgeAA.h"
+ 
+ #include "include/core/SkBlendMode.h"
+@@ -337,7 +338,7 @@ ColorType MinColorType(SkPMColor4f color) {
+     if (color == SK_PMColor4fWHITE) {
+         return ColorType::kNone;
+     } else {
+-        return color.fitsInBytes() ? ColorType::kByte : ColorType::kFloat;
++        return SkPMColor4fFitsInBytes(color) ? ColorType::kByte : ColorType::kFloat;
+     }
+ }
+ 
+diff --git c/src/gpu/ganesh/ops/StrokeTessellateOp.cpp w/src/gpu/ganesh/ops/StrokeTessellateOp.cpp
+index fb5a83d..a46666d 100644
+--- c/src/gpu/ganesh/ops/StrokeTessellateOp.cpp
++++ w/src/gpu/ganesh/ops/StrokeTessellateOp.cpp
+@@ -5,6 +5,7 @@
+  * found in the LICENSE file.
+  */
+ 
++#include "src/gpu/ganesh/GrColor.h"
+ #include "src/gpu/ganesh/ops/StrokeTessellateOp.h"
+ 
+ #include "include/core/SkColor.h"
+@@ -39,7 +40,7 @@ StrokeTessellateOp::StrokeTessellateOp(GrAAType aaType, const SkMatrix& viewMatr
+         , fPathStrokeList(path, stroke, paint.getColor4f())
+         , fTotalCombinedVerbCnt(path.countVerbs())
+         , fProcessors(std::move(paint)) {
+-    if (!this->headColor().fitsInBytes()) {
++    if (!SkPMColor4fFitsInBytes(this->headColor())) {
+         fPatchAttribs |= PatchAttribs::kWideColorIfEnabled;
+     }
+     SkRect devBounds = path.getBounds();
+diff --git c/src/gpu/ganesh/vk/GrVkCaps.cpp w/src/gpu/ganesh/vk/GrVkCaps.cpp
+index c678b7f..7a9048f 100644
+--- c/src/gpu/ganesh/vk/GrVkCaps.cpp
++++ w/src/gpu/ganesh/vk/GrVkCaps.cpp
+@@ -108,6 +108,7 @@ enum class FormatCompatibilityClass {
+     k24_3_1,
+     k32_4_1,
+     k64_8_1,
++    k128_16_1,
+     k10x6_64_6_1,
+     kBC1_RGB_8_16_1,
+     kBC1_RGBA_8_16,
+@@ -142,6 +143,9 @@ static FormatCompatibilityClass format_compatibility_class(VkFormat format) {
+         case VK_FORMAT_R16G16B16A16_UNORM:
+             return FormatCompatibilityClass::k64_8_1;
+ 
++        case VK_FORMAT_R32G32B32A32_SFLOAT:
++            return FormatCompatibilityClass::k128_16_1;
++
+         case VK_FORMAT_R8G8B8_UNORM:
+             return FormatCompatibilityClass::k24_3_1;
+ 
+@@ -814,6 +818,7 @@ static constexpr VkFormat kVkFormats[] = {
+     VK_FORMAT_G10X6_B10X6R10X6_2PLANE_420_UNORM_3PACK16,
+     VK_FORMAT_R16G16B16A16_UNORM,
+     VK_FORMAT_R16G16_SFLOAT,
++    VK_FORMAT_R32G32B32A32_SFLOAT,
+ };
+ 
+ void GrVkCaps::setColorType(GrColorType colorType, std::initializer_list<VkFormat> formats) {
+@@ -1324,6 +1329,25 @@ void GrVkCaps::initFormatTable(const GrContextOptions& contextOptions,
+             }
+         }
+     }
++    // Format: VK_FORMAT_R32G32B32A32_SFLOAT
++    {
++        constexpr VkFormat format = VK_FORMAT_R32G32B32A32_SFLOAT;
++        auto& info = this->getFormatInfo(format);
++        info.init(contextOptions, interface, physDev, properties, format);
++        if (SkToBool(info.fOptimalFlags & FormatInfo::kTexturable_Flag)) {
++            info.fColorTypeInfoCount = 1;
++            info.fColorTypeInfos = std::make_unique<ColorTypeInfo[]>(info.fColorTypeInfoCount);
++            int ctIdx = 0;
++            // Format: VK_FORMAT_R32G32B32A32_SFLOAT, Surface: kRGBA_F32
++            {
++                constexpr GrColorType ct = GrColorType::kRGBA_F32;
++                auto& ctInfo = info.fColorTypeInfos[ctIdx++];
++                ctInfo.fColorType = ct;
++                ctInfo.fTransferColorType = ct;
++                ctInfo.fFlags = ColorTypeInfo::kUploadData_Flag | ColorTypeInfo::kRenderable_Flag;
++            }
++        }
++    }
+     // Format: VK_FORMAT_R16G16_SFLOAT
+     {
+         constexpr VkFormat format = VK_FORMAT_R16G16_SFLOAT;
+@@ -1458,6 +1482,7 @@ void GrVkCaps::initFormatTable(const GrContextOptions& contextOptions,
+     this->setColorType(GrColorType::kGray_8,           { VK_FORMAT_R8_UNORM });
+     this->setColorType(GrColorType::kAlpha_F16,        { VK_FORMAT_R16_SFLOAT });
+     this->setColorType(GrColorType::kR_F16,            { VK_FORMAT_R16_SFLOAT });
++    this->setColorType(GrColorType::kRGBA_F32,         { VK_FORMAT_R32G32B32A32_SFLOAT });
+     this->setColorType(GrColorType::kRGBA_F16,         { VK_FORMAT_R16G16B16A16_SFLOAT });
+     this->setColorType(GrColorType::kRGBA_F16_Clamped, { VK_FORMAT_R16G16B16A16_SFLOAT });
+     this->setColorType(GrColorType::kRGB_F16F16F16x,   { VK_FORMAT_R16G16B16A16_SFLOAT});
+@@ -2013,6 +2038,12 @@ GrProgramDesc GrVkCaps::makeDesc(GrRenderTarget* rt,
+     GrProgramDesc::Build(&desc, programInfo, *this);
+ 
+     skgpu::KeyBuilder b(desc.key());
++    // Shader precision is part of the persistent shader key, not just the
++    // render-pass key that follows it. F32 targets must never reuse a relaxed shader.
++    VkFormat targetFormat = VK_FORMAT_UNDEFINED;
++    GrBackendFormats::AsVkFormat(programInfo.backendFormat(), &targetFormat);
++    b.add32(targetFormat == VK_FORMAT_R32G32B32A32_SFLOAT);
++    desc.fInitialKeyLength += sizeof(uint32_t);
+ 
+     // This will become part of the sheared off key used to persistently cache
+     // the SPIRV code. It needs to be added right after the base key so that,
+@@ -2168,6 +2199,7 @@ std::vector<GrTest::TestFormatColorTypeCombination> GrVkCaps::getTestingCombinat
+         { GrColorType::kGray_8,           GrBackendFormats::MakeVk(VK_FORMAT_R8_UNORM)            },
+         { GrColorType::kAlpha_F16,        GrBackendFormats::MakeVk(VK_FORMAT_R16_SFLOAT)          },
+         { GrColorType::kR_F16,            GrBackendFormats::MakeVk(VK_FORMAT_R16_SFLOAT)          },
++        { GrColorType::kRGBA_F32,         GrBackendFormats::MakeVk(VK_FORMAT_R32G32B32A32_SFLOAT) },
+         { GrColorType::kRGBA_F16,         GrBackendFormats::MakeVk(VK_FORMAT_R16G16B16A16_SFLOAT) },
+         { GrColorType::kRGBA_F16_Clamped, GrBackendFormats::MakeVk(VK_FORMAT_R16G16B16A16_SFLOAT) },
+         { GrColorType::kRGB_F16F16F16x,   GrBackendFormats::MakeVk(VK_FORMAT_R16G16B16A16_SFLOAT) },
+diff --git c/src/gpu/ganesh/vk/GrVkCaps.h w/src/gpu/ganesh/vk/GrVkCaps.h
+index 3539f3c..b0aa454 100644
+--- c/src/gpu/ganesh/vk/GrVkCaps.h
++++ w/src/gpu/ganesh/vk/GrVkCaps.h
+@@ -439,7 +439,7 @@ private:
+         std::unique_ptr<ColorTypeInfo[]> fColorTypeInfos;
+         int fColorTypeInfoCount = 0;
+     };
+-    static const size_t kNumVkFormats = 25;
++    static const size_t kNumVkFormats = 26;
+     FormatInfo fFormatTable[kNumVkFormats];
+ 
+     FormatInfo& getFormatInfo(VkFormat);
+diff --git c/src/gpu/ganesh/vk/GrVkPipelineStateBuilder.cpp w/src/gpu/ganesh/vk/GrVkPipelineStateBuilder.cpp
+index ae392aa..0efdceb 100644
+--- c/src/gpu/ganesh/vk/GrVkPipelineStateBuilder.cpp
++++ w/src/gpu/ganesh/vk/GrVkPipelineStateBuilder.cpp
+@@ -28,6 +28,7 @@
+ #include "src/gpu/ganesh/glsl/GrGLSLFragmentShaderBuilder.h"
+ #include "src/gpu/ganesh/glsl/GrGLSLVertexGeoBuilder.h"
+ #include "src/gpu/ganesh/vk/GrVkCaps.h"
++#include "include/gpu/ganesh/vk/GrVkBackendSurface.h"
+ #include "src/gpu/ganesh/vk/GrVkDescriptorSetManager.h"
+ #include "src/gpu/ganesh/vk/GrVkGpu.h"
+ #include "src/gpu/ganesh/vk/GrVkPipeline.h"
+@@ -211,7 +212,9 @@ GrVkPipelineState* GrVkPipelineStateBuilder::finalize(const GrProgramDesc& desc,
+             this->gpu()->getContext()->priv().options().fSharpenMipmappedTextures;
+     settings.fRTFlipOffset = fUniformHandler.getRTFlipOffset();
+     settings.fUseVulkanPushConstantsForGaneshRTAdjust = usePushConstants;
+-    if (fFS.fForceHighPrecision) {
++    VkFormat targetFormat = VK_FORMAT_UNDEFINED;
++    GrBackendFormats::AsVkFormat(fProgramInfo.backendFormat(), &targetFormat);
++    if (fFS.fForceHighPrecision || targetFormat == VK_FORMAT_R32G32B32A32_SFLOAT) {
+         settings.fForceHighPrecision = true;
+     }
+     SkASSERT(!this->fragColorIsInOut());
+diff --git c/src/gpu/ganesh/vk/GrVkUtil.cpp w/src/gpu/ganesh/vk/GrVkUtil.cpp
+index 8c9d99a..d2050d9 100644
+--- c/src/gpu/ganesh/vk/GrVkUtil.cpp
++++ w/src/gpu/ganesh/vk/GrVkUtil.cpp
+@@ -42,6 +42,7 @@ bool GrVkFormatIsSupported(VkFormat format) {
+         case VK_FORMAT_ETC2_R8G8B8_UNORM_BLOCK:
+         case VK_FORMAT_BC1_RGB_UNORM_BLOCK:
+         case VK_FORMAT_BC1_RGBA_UNORM_BLOCK:
++        case VK_FORMAT_R32G32B32A32_SFLOAT:
+         case VK_FORMAT_R16G16B16A16_SFLOAT:
+         case VK_FORMAT_R16_SFLOAT:
+         case VK_FORMAT_R16_UNORM:
+diff --git c/src/gpu/ganesh/vk/GrVkUtil.h w/src/gpu/ganesh/vk/GrVkUtil.h
+index cf4d978..ca549d3 100644
+--- c/src/gpu/ganesh/vk/GrVkUtil.h
++++ w/src/gpu/ganesh/vk/GrVkUtil.h
+@@ -87,6 +87,8 @@ static constexpr GrColorFormatDesc GrVkFormatDesc(VkFormat vkFormat) {
+             return GrColorFormatDesc::MakeRGB(5, 6, 5, GrColorTypeEncoding::kUnorm);
+         case VK_FORMAT_B5G6R5_UNORM_PACK16:
+             return GrColorFormatDesc::MakeRGB(5, 6, 5, GrColorTypeEncoding::kUnorm);
++        case VK_FORMAT_R32G32B32A32_SFLOAT:
++            return GrColorFormatDesc::MakeRGBA(32, GrColorTypeEncoding::kFloat);
+         case VK_FORMAT_R16G16B16A16_SFLOAT:
+             return GrColorFormatDesc::MakeRGBA(16, GrColorTypeEncoding::kFloat);
+         case VK_FORMAT_R16_SFLOAT:
+diff --git c/src/gpu/vk/VulkanUtilsPriv.h w/src/gpu/vk/VulkanUtilsPriv.h
+index c9cadcd..6de872d 100644
+--- c/src/gpu/vk/VulkanUtilsPriv.h
++++ w/src/gpu/vk/VulkanUtilsPriv.h
+@@ -117,6 +117,7 @@ static constexpr uint32_t VkFormatChannels(VkFormat vkFormat) {
+         case VK_FORMAT_B8G8R8A8_UNORM:           return kRGBA_SkColorChannelFlags;
+         case VK_FORMAT_R5G6B5_UNORM_PACK16:      return kRGB_SkColorChannelFlags;
+         case VK_FORMAT_B5G6R5_UNORM_PACK16:      return kRGB_SkColorChannelFlags;
++        case VK_FORMAT_R32G32B32A32_SFLOAT:      return kRGBA_SkColorChannelFlags;
+         case VK_FORMAT_R16G16B16A16_SFLOAT:      return kRGBA_SkColorChannelFlags;
+         case VK_FORMAT_R16_SFLOAT:               return kRed_SkColorChannelFlag;
+         case VK_FORMAT_R8G8B8_UNORM:             return kRGB_SkColorChannelFlags;
+@@ -149,6 +150,7 @@ static constexpr size_t VkFormatBytesPerBlock(VkFormat vkFormat) {
+         case VK_FORMAT_B8G8R8A8_UNORM:            return 4;
+         case VK_FORMAT_R5G6B5_UNORM_PACK16:       return 2;
+         case VK_FORMAT_B5G6R5_UNORM_PACK16:       return 2;
++        case VK_FORMAT_R32G32B32A32_SFLOAT:       return 16;
+         case VK_FORMAT_R16G16B16A16_SFLOAT:       return 8;
+         case VK_FORMAT_R16_SFLOAT:                return 2;
+         case VK_FORMAT_R8G8B8_UNORM:              return 3;

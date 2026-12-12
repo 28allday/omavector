@@ -1,0 +1,4 @@
+<RCC><qresource prefix="/canvas-shaders">
+  <file>canvas-display.vert.qsb</file>
+  <file>canvas-display.frag.qsb</file>
+</qresource></RCC>

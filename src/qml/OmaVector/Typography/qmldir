@@ -1,0 +1,11 @@
+module OmaVector.Typography
+CharacterPanel 1.0 CharacterPanel.qml
+DocumentFontsDialog 1.0 DocumentFontsDialog.qml
+GlyphsPanel 1.0 GlyphsPanel.qml
+OpenTypePanel 1.0 OpenTypePanel.qml
+OutlinePane 1.0 OutlinePane.qml
+ParagraphPanel 1.0 ParagraphPanel.qml
+TabRuler 1.0 TabRuler.qml
+TextStylesStrip 1.0 TextStylesStrip.qml
+TypeOptionsBar 1.0 TypeOptionsBar.qml
+TypographyWorkspace 1.0 TypographyWorkspace.qml

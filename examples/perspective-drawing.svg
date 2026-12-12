@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="900" height="560" viewBox="0 0 900 560" color-interpolation="linearRGB" color-interpolation-filters="linearRGB">
+  <metadata>
+    <omavector:document version="1" ocio-config="oma-design-v2" ocio-hash="067a52c5ce7e097f90af6ff2f83842d89fb71282662257f1607071e18b6cecc3">
+      <omavector:artboard id="artboard1" name="Artboard 1" x="0" y="0" width="900" height="560" background="#FFFFFF"/>
+      <omavector:grid id="grid1" name="2-point perspective 1" kind="perspective2" size="45" px="450" py="475" horizon="160" left-vp="70" right-vp="830" plane="0" draw-plane="false" active="true"/>
+    </omavector:document>
+  </metadata>
+  <g id="g1" omavector:layer="true">
+    <title>Layer 1</title>
+    <rect id="rect2" x="0" y="0" width="900" height="560" fill="#111B2C"/>
+    <text id="text3" x="44" y="60" fill="#E8F1FF" font-family="DejaVu Sans" font-size="28">DRAW IN PERSPECTIVE</text>
+    <text id="text4" x="44" y="90" fill="#99ADCB" font-family="DejaVu Sans" font-size="14">Two vanishing points. Two walls. Ordinary editable vector paths.</text>
+    <path id="path5" d="M450 185 L275.303 173.507 L275.303 330.186 L450 475 Z" fill="#3B6596"/>
+    <path id="path6" d="M450 185 L607.661 174.628 L607.661 344.308 L450 475 Z" fill="#71B8C9"/>
+    <path id="path7" d="M435.202 206.131 L407.594 202.643 L407.594 233.738 L435.202 239.768 Z" fill="#B9D4E9"/>
+    <path id="path8" d="M385.982 199.914 L365.102 197.276 L365.102 224.456 L385.982 229.017 Z" fill="#B9D4E9"/>
+    <path id="path9" d="M348.454 195.173 L332.11 193.109 L332.11 217.25 L348.454 220.82 Z" fill="#B9D4E9"/>
+    <path id="path10" d="M318.893 191.439 L305.754 189.779 L305.754 211.494 L318.893 214.364 Z" fill="#B9D4E9"/>
+    <path id="path11" d="M435.202 267.638 L407.594 259.501 L407.594 290.596 L435.202 301.276 Z" fill="#B9D4E9"/>
+    <path id="path12" d="M385.982 253.132 L365.102 246.977 L365.102 274.158 L385.982 282.235 Z" fill="#B9D4E9"/>
+    <path id="path13" d="M348.454 242.071 L332.11 237.254 L332.11 261.395 L348.454 267.718 Z" fill="#B9D4E9"/>
+    <path id="path14" d="M318.893 233.358 L305.754 229.485 L305.754 251.199 L318.893 256.282 Z" fill="#B9D4E9"/>
+    <path id="path15" d="M435.202 329.146 L407.594 316.359 L407.594 347.454 L435.202 362.783 Z" fill="#B9D4E9"/>
+    <path id="path16" d="M385.982 306.35 L365.102 296.679 L365.102 323.859 L385.982 335.453 Z" fill="#B9D4E9"/>
+    <path id="path17" d="M348.454 288.968 L332.11 281.398 L332.11 305.54 L348.454 314.615 Z" fill="#B9D4E9"/>
+    <path id="path18" d="M318.893 275.277 L305.754 269.191 L305.754 290.905 L318.893 298.201 Z" fill="#B9D4E9"/>
+    <path id="path19" d="M435.202 390.654 L407.594 373.217 L407.594 404.312 L435.202 424.291 Z" fill="#B9D4E9"/>
+    <path id="path20" d="M385.982 359.568 L365.102 346.38 L365.102 373.56 L385.982 388.671 Z" fill="#B9D4E9"/>
+    <path id="path21" d="M348.454 335.865 L332.11 325.543 L332.11 349.685 L348.454 361.512 Z" fill="#B9D4E9"/>
+    <path id="path22" d="M318.893 317.196 L305.754 308.897 L305.754 330.611 L318.893 340.12 Z" fill="#B9D4E9"/>
+    <path id="path23" d="M464.798 206.131 L492.406 202.643 L492.406 233.738 L464.798 239.768 Z" fill="#264D6B"/>
+    <path id="path24" d="M514.018 199.914 L534.898 197.276 L534.898 224.456 L514.018 229.017 Z" fill="#264D6B"/>
+    <path id="path25" d="M551.546 195.173 L567.89 193.109 L567.89 217.25 L551.546 220.82 Z" fill="#264D6B"/>
+    <path id="path26" d="M581.107 191.439 L594.246 189.779 L594.246 211.494 L581.107 214.364 Z" fill="#264D6B"/>
+    <path id="path27" d="M464.798 267.638 L492.406 259.501 L492.406 290.596 L464.798 301.276 Z" fill="#264D6B"/>
+    <path id="path28" d="M514.018 253.132 L534.898 246.977 L534.898 274.158 L514.018 282.235 Z" fill="#264D6B"/>
+    <path id="path29" d="M551.546 242.071 L567.89 237.254 L567.89 261.395 L551.546 267.718 Z" fill="#264D6B"/>
+    <path id="path30" d="M581.107 233.358 L594.246 229.485 L594.246 251.199 L581.107 256.282 Z" fill="#264D6B"/>
+    <path id="path31" d="M464.798 329.146 L492.406 316.359 L492.406 347.454 L464.798 362.783 Z" fill="#264D6B"/>
+    <path id="path32" d="M514.018 306.35 L534.898 296.679 L534.898 323.859 L514.018 335.453 Z" fill="#264D6B"/>
+    <path id="path33" d="M551.546 288.968 L567.89 281.398 L567.89 305.54 L551.546 314.615 Z" fill="#264D6B"/>
+    <path id="path34" d="M581.107 275.277 L594.246 269.191 L594.246 290.905 L581.107 298.201 Z" fill="#264D6B"/>
+    <path id="path35" d="M464.798 390.654 L492.406 373.217 L492.406 404.312 L464.798 424.291 Z" fill="#264D6B"/>
+    <path id="path36" d="M514.018 359.568 L534.898 346.38 L534.898 373.56 L514.018 388.671 Z" fill="#264D6B"/>
+    <path id="path37" d="M551.546 335.865 L567.89 325.543 L567.89 349.685 L551.546 361.512 Z" fill="#264D6B"/>
+    <path id="path38" d="M581.107 317.196 L594.246 308.897 L594.246 330.611 L581.107 340.12 Z" fill="#264D6B"/>
+    <text id="text39" x="44" y="530" fill="#99ADCB" font-family="DejaVu Sans" font-size="13">View &gt; Perspective Grid: move the horizon, choose a plane, and draw.</text>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+<RCC><qresource prefix="/illustrator-text">
+  <file>area-alternate.ate</file>
+  <file>area.ate</file>
+  <file>path-alternate.ate</file>
+  <file>path.ate</file>
+  <file>point-alternate.ate</file>
+  <file>point.ate</file>
+  <file>undo.ate</file>
+</qresource></RCC>

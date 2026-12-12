@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="840" height="680" viewBox="0 0 840 680">
+  <title>Scatter with a seed</title>
+  <defs>
+    <symbol id="leaf" overflow="visible">
+      <path d="M 0 6 Q 8 -6 24 6 Q 8 18 0 6 Z" fill="#245644"/>
+      <path d="M 4 6 L 19 6" fill="none" stroke="#dce8af" stroke-width="1"/>
+    </symbol>
+  </defs>
+  <metadata>
+    <omavector:document>
+      <omavector:brush-preset name="Regular leaves" brush="scatter leaf 1 1.65 0 1 0 none"/>
+      <omavector:brush-preset name="Meadow leaves" brush="scatter leaf 1 1.65 0 1 0 none 0.55 0.4 2 65 73"/>
+      <omavector:brush-preset name="Meadow reshuffled" brush="scatter leaf 1 1.65 0 1 0 none 0.55 0.4 2 65 74"/>
+    </omavector:document>
+  </metadata>
+  <g id="artwork" omavector:layer="true">
+    <rect width="840" height="680" fill="#f5f3ec"/>
+    <text x="48" y="58" font-family="Inter" font-size="28" font-weight="700" fill="#193b32">Scatter with a seed</text>
+    <text x="48" y="86" font-family="Inter" font-size="14" fill="#53675f">A little variation. The same arrangement every time you reopen.</text>
+
+    <text x="48" y="134" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">01  Regular copies</text>
+    <path id="regular" d="M 72 198 C 260 118 520 268 768 188" fill="none" stroke="#245644" omavector:brush="scatter leaf 1 1.65 0 1 0 none">
+      <title>Regular leaf brush</title>
+    </path>
+    <path d="M 48 268 L 792 268" fill="none" stroke="#d4dcd2"/>
+
+    <text x="48" y="308" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">02  Size, spacing, rotation and sideways scatter · seed 73</text>
+    <path id="varied" d="M 72 380 C 260 300 520 450 768 370" fill="none" stroke="#245644" omavector:brush="scatter leaf 1 1.65 0 1 0 none 0.55 0.4 2 65 73">
+      <title>Varied leaf brush · seed 73</title>
+    </path>
+    <path d="M 48 452 L 792 452" fill="none" stroke="#d4dcd2"/>
+
+    <text x="48" y="492" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">03  Same settings, reshuffled · seed 74</text>
+    <path id="reshuffled" d="M 72 562 C 260 482 520 632 768 552" fill="none" stroke="#245644" omavector:brush="scatter leaf 1 1.65 0 1 0 none 0.55 0.4 2 65 74">
+      <title>Varied leaf brush · seed 74</title>
+    </path>
+    <text x="48" y="646" font-family="Inter" font-size="12" fill="#53675f">Select a stroke → Properties → Brush → Scatter variation. Reshuffle is undoable.</text>
+  </g>
+</svg>

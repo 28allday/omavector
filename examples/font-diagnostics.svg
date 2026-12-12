@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="840" height="580" viewBox="0 0 840 580">
+  <title>Which face is drawing?</title>
+  <g id="artwork" omavector:layer="true">
+    <rect width="840" height="580" fill="#f5f3ec"/>
+    <text x="48" y="58" font-family="Inter" font-size="28" font-weight="700" fill="#24494b">Which face is drawing?</text>
+    <text x="48" y="89" font-family="Inter" font-size="14" fill="#59716c">Open Type → Document Fonts → Faces &amp; glyphs to inspect these examples.</text>
+    <path d="M 48 118 H 792" fill="none" stroke="#c6d2c7"/>
+    <text x="48" y="154" font-family="Inter" font-size="12" fill="#59716c">01  A REQUESTED WEIGHT BETWEEN STATIC FACES</text>
+    <text id="weight-sample" x="48" y="195" font-family="Inter" font-size="32" font-weight="650" fill="#24494b">A weight of 650</text>
+    <text x="48" y="225" font-family="Inter" font-size="13" fill="#59716c">The report identifies the resolved face and its physical weight or variable setting.</text>
+    <text x="48" y="280" font-family="Inter" font-size="12" fill="#59716c">02  CHARACTERS THAT MAY NEED ANOTHER FONT</text>
+    <text id="fallback-sample" x="48" y="325" font-family="Inter" font-size="32" fill="#24494b">Hello · العربية · 中文</text>
+    <text x="48" y="355" font-family="Inter" font-size="13" fill="#59716c">Fallback faces depend on the fonts installed on this computer.</text>
+    <text x="48" y="410" font-family="Inter" font-size="12" fill="#59716c">03  AN UNASSIGNED CHARACTER</text>
+    <text id="missing-glyph-sample" x="48" y="455" font-family="Inter" font-size="32" fill="#b97050">A &#x0378; B</text>
+    <text x="48" y="485" font-family="Inter" font-size="13" fill="#59716c">The middle character is U+0378. It is deliberately included to test missing-glyph reporting.</text>
+    <text x="48" y="546" font-family="Inter" font-size="12" fill="#59716c">Diagnostics do not change the artwork. Replace family previews an alternative before applying it.</text>
+  </g>
+</svg>

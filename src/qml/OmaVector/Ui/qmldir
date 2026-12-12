@@ -1,0 +1,26 @@
+module OmaVector.Ui
+singleton Icons 1.0 Icons.qml
+singleton Theme 1.0 Theme.qml
+ComboField 1.0 ComboField.qml
+ContextMenu 1.0 ContextMenu.qml
+TextMenu 1.0 TextMenu.qml
+DockHeader 1.0 DockHeader.qml
+EmptyState 1.0 EmptyState.qml
+Icon 1.0 Icon.qml
+IconButton 1.0 IconButton.qml
+MenuAction 1.0 MenuAction.qml
+ScrollBar 1.0 ScrollBar.qml
+ScrollStrip 1.0 ScrollStrip.qml
+SearchField 1.0 SearchField.qml
+SegmentedControl 1.0 SegmentedControl.qml
+SliderField 1.0 SliderField.qml
+SplitterHandle 1.0 SplitterHandle.qml
+TabButton 1.0 TabButton.qml
+Tip 1.0 Tip.qml
+Toggle 1.0 Toggle.qml
+ToolButton 1.0 ToolButton.qml
+Tooltip 1.0 Tooltip.qml
+ValueField 1.0 ValueField.qml
+UnitField 1.0 UnitField.qml
+PixelGrid 1.0 PixelGrid.qml
+SystemFileDialog 1.0 SystemFileDialog.qml

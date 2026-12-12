@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="800" viewBox="0 0 1200 800">
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF3E3"/><stop offset="0.55" stop-color="#FBE0C6"/><stop offset="1" stop-color="#F3B98F"/></linearGradient>
+<symbol id="pine" viewBox="0 0 160 300">
+<polygon points="80,0 54,78 66,72 94,72 106,78" fill="#1E1636"/>
+<polygon points="80,48 38,150 57,144 103,144 122,150" fill="#1E1636"/>
+<polygon points="80,112 22,222 48,216 112,216 138,222" fill="#1E1636"/>
+<polygon points="80,182 4,292 38,286 122,286 156,292" fill="#1E1636"/>
+<rect x="72" y="270" width="16" height="30" fill="#1E1636"/>
+</symbol>
+<symbol id="pineFar" viewBox="0 0 160 300">
+<polygon points="80,0 54,78 66,72 94,72 106,78" fill="#3D2F5A"/>
+<polygon points="80,48 38,150 57,144 103,144 122,150" fill="#3D2F5A"/>
+<polygon points="80,112 22,222 48,216 112,216 138,222" fill="#3D2F5A"/>
+<polygon points="80,182 4,292 38,286 122,286 156,292" fill="#3D2F5A"/>
+<rect x="72" y="270" width="16" height="30" fill="#3D2F5A"/>
+</symbol>
+</defs>
+<g id="bg"><title>Background</title>
+<rect id="sky" x="0" y="0" width="1200" height="800" fill="url(#sky)"/>
+<circle id="halo" cx="930" cy="215" r="104" fill="#F4A261" opacity="0.28"/>
+<circle id="sun" cx="930" cy="215" r="78" fill="#F4A261"/>
+</g>
+<g id="farRange"><title>Far range</title>
+<polygon points="0.0,470.0 0.0,470.0 120.0,400.0 230.0,440.0 330.0,350.0 440.0,430.0 560.0,320.0 690.0,430.0 800.0,360.0 920.0,420.0 1040.0,330.0 1130.0,400.0 1200.0,370.0 1200.0,470.0 1200.0,560.0 0.0,560.0" fill="#C9B8E3"/>
+<polygon points="330.0,350.0 440.0,430.0 380.0,470.0" fill="#B6A3D8"/>
+<polygon points="560.0,320.0 690.0,430.0 620.0,470.0" fill="#B6A3D8"/>
+<polygon points="1040.0,330.0 1130.0,400.0 1090.0,470.0" fill="#B6A3D8"/>
+</g>
+<g id="midRange"><title>Mid range</title>
+<polygon points="0.0,520.0 0.0,520.0 150.0,430.0 300.0,500.0 420.0,380.0 560.0,470.0 700.0,300.0 860.0,450.0 990.0,400.0 1200.0,500.0 1200.0,520.0 1200.0,600.0 0.0,600.0" fill="#6B4BA1"/>
+<polygon points="150.0,430.0 300.0,500.0 150.0,560.0" fill="#563A8A"/>
+<polygon points="420.0,380.0 560.0,470.0 480.0,560.0" fill="#8A6BC1"/>
+<polygon points="420.0,380.0 300.0,500.0 360.0,560.0" fill="#563A8A"/>
+<polygon points="700.0,300.0 860.0,450.0 760.0,560.0" fill="#8A6BC1"/>
+<polygon points="700.0,300.0 560.0,470.0 640.0,560.0" fill="#563A8A"/>
+<polygon points="990.0,400.0 1200.0,500.0 1200.0,560.0 1080.0,560.0" fill="#8A6BC1"/>
+<polygon points="990.0,400.0 860.0,450.0 930.0,560.0" fill="#563A8A"/>
+<use xlink:href="#pineFar" x="309" y="528" width="42" height="78"/>
+<use xlink:href="#pineFar" x="330" y="510" width="51" height="96"/>
+<use xlink:href="#pineFar" x="858" y="522" width="45" height="84"/>
+<use xlink:href="#pineFar" x="881" y="504" width="54" height="102"/>
+<use xlink:href="#pineFar" x="921" y="534" width="38" height="72"/>
+</g>
+<g id="nearRidge"><title>Near ridge</title>
+<polygon points="0.0,600.0 0.0,600.0 140.0,500.0 300.0,560.0 470.0,440.0 640.0,540.0 780.0,480.0 930.0,560.0 1060.0,500.0 1200.0,570.0 1200.0,600.0 1200.0,700.0 0.0,700.0" fill="#3A2860" id="nearBase"/>
+<g id="nearFacets">
+<polygon points="140.0,500.0 300.0,560.0 200.0,640.0" fill="#2A1E3F"/>
+<polygon points="470.0,440.0 640.0,540.0 540.0,660.0" fill="#4B3579"/>
+<polygon points="470.0,440.0 300.0,560.0 380.0,640.0" fill="#2A1E3F"/>
+<polygon points="780.0,480.0 930.0,560.0 840.0,660.0" fill="#4B3579"/>
+<polygon points="1060.0,500.0 1200.0,570.0 1120.0,660.0" fill="#2A1E3F"/>
+</g></g>
+<g id="ground"><title>Ground</title>
+<path d="M 0,640 C 200,610 420,650 640,620 C 860,590 1040,640 1200,610 L 1200,800 L 0,800 Z" fill="#241838"/>
+<path d="M 730,690 C 600,700 470,720 360,748 C 270,772 170,790 40,800 L 250,800 C 340,776 450,750 540,732 C 630,714 700,702 730,690 Z" fill="#F4C79A"/>
+<path d="M 722,696 C 590,708 470,728 370,752 C 290,772 200,790 130,800" fill="none" stroke="#E76F51" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.7"/>
+</g>
+<g id="forest"><title>Forest</title>
+<use xlink:href="#pine" x="20" y="350" width="160" height="300"/>
+<use xlink:href="#pine" x="130" y="414" width="131" height="246"/>
+<use xlink:href="#pine" x="215" y="460" width="96" height="180"/>
+<use xlink:href="#pine" x="1010" y="370" width="144" height="270"/>
+<use xlink:href="#pine" x="1100" y="445" width="112" height="210"/>
+<use xlink:href="#pine" x="1150" y="480" width="80" height="150"/>
+</g>
+<g id="riderPlaced" transform="translate(500 596) rotate(12) scale(1.05)">
+<g id="rider">
+<circle cx="0" cy="0" r="58" fill="none" stroke="#1E1636" stroke-width="11"/>
+<circle cx="0" cy="0" r="45" fill="none" stroke="#8F87A8" stroke-width="2.5"/>
+<line x1="7.8" y1="1.6" x2="43.1" y2="8.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="5.4" y1="5.9" x2="29.7" y2="32.4" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="0.9" y1="7.9" x2="5.0" y2="43.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="-3.9" y1="7.0" x2="-21.6" y2="38.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="-7.3" y1="3.3" x2="-40.0" y2="18.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="-7.8" y1="-1.6" x2="-43.1" y2="-8.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="-5.4" y1="-5.9" x2="-29.7" y2="-32.4" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="-0.9" y1="-7.9" x2="-5.0" y2="-43.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="3.9" y1="-7.0" x2="21.6" y2="-38.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="7.3" y1="-3.3" x2="40.0" y2="-18.3" stroke="#8F87A8" stroke-width="1.6"/>
+<circle cx="0" cy="0" r="7" fill="#1E1636"/>
+<circle cx="190" cy="0" r="58" fill="none" stroke="#1E1636" stroke-width="11"/>
+<circle cx="190" cy="0" r="45" fill="none" stroke="#8F87A8" stroke-width="2.5"/>
+<line x1="197.8" y1="1.6" x2="233.1" y2="8.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="195.4" y1="5.9" x2="219.7" y2="32.4" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="190.9" y1="7.9" x2="195.0" y2="43.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="186.1" y1="7.0" x2="168.4" y2="38.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="182.7" y1="3.3" x2="150.0" y2="18.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="182.2" y1="-1.6" x2="146.9" y2="-8.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="184.6" y1="-5.9" x2="160.3" y2="-32.4" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="189.1" y1="-7.9" x2="185.0" y2="-43.7" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="193.9" y1="-7.0" x2="211.6" y2="-38.3" stroke="#8F87A8" stroke-width="1.6"/>
+<line x1="197.3" y1="-3.3" x2="230.0" y2="-18.3" stroke="#8F87A8" stroke-width="1.6"/>
+<circle cx="190" cy="0" r="7" fill="#1E1636"/>
+<line x1="0" y1="0" x2="76" y2="14" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="0" y1="0" x2="50" y2="-92" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="76" y1="14" x2="50" y2="-92" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="50" y1="-92" x2="160" y2="-94" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="76" y1="14" x2="166" y2="-86" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="160" y1="-94" x2="172" y2="-58" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<line x1="172" y1="-58" x2="190" y2="0" stroke="#1E1636" stroke-width="7.5" stroke-linecap="round"/>
+<rect x="28" y="-112" width="40" height="9" rx="4" fill="#1E1636"/>
+<line x1="50" y1="-92" x2="46" y2="-106" stroke="#1E1636" stroke-width="5"/>
+<line x1="160" y1="-94" x2="152" y2="-122" stroke="#1E1636" stroke-width="6" stroke-linecap="round"/>
+<line x1="140" y1="-128" x2="168" y2="-118" stroke="#1E1636" stroke-width="7" stroke-linecap="round"/>
+<circle cx="76" cy="14" r="9" fill="#1E1636"/>
+<line x1="76" y1="14" x2="88" y2="36" stroke="#1E1636" stroke-width="5" stroke-linecap="round"/>
+<line x1="76" y1="14" x2="64" y2="-8" stroke="#1E1636" stroke-width="5" stroke-linecap="round"/>
+<line x1="79" y1="38" x2="97" y2="34" stroke="#1E1636" stroke-width="7" stroke-linecap="round"/>
+<path d="M 68,-118 L 52,-66 L 68,-8" fill="none" stroke="#1E1636" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 74,-122 L 106,-70 L 90,32" fill="none" stroke="#1E1636" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="88" cy="-150" rx="22" ry="27" transform="rotate(-38 88 -150)" fill="#3A2860"/>
+<path d="M 66,-120 C 80,-150 108,-168 142,-172" fill="none" stroke="#1E1636" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 128,-165 L 150,-148 L 148,-124" fill="none" stroke="#1E1636" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 100,-148 C 112,-160 126,-166 138,-166 L 130,-152 Z" fill="#5B3B8C"/>
+<circle cx="160" cy="-176" r="17" fill="#1E1636"/>
+<ellipse cx="161" cy="-184" rx="22" ry="14" transform="rotate(-12 161 -184)" fill="#1E1636"/>
+<line x1="170" y1="-178" x2="184" y2="-176" stroke="#8F87A8" stroke-width="3" stroke-linecap="round"/>
+</g>
+</g>
+<g id="foliage"><title>Foliage</title>
+<path d="M 0,0 C 30,-50 84,-60 120,-34 C 84,-6 42,6 0,0 Z" fill="#E76F51" transform="translate(40 760) rotate(-70)"/>
+<path d="M 0,0 C 32,-55 91,-65 130,-36 C 91,-6 46,6 0,0 Z" fill="#F4A261" transform="translate(70 780) rotate(-40)"/>
+<path d="M 0,0 C 28,-46 77,-55 110,-31 C 77,-6 38,6 0,0 Z" fill="#E8A0B4" transform="translate(120 790) rotate(-15)"/>
+<path d="M 0,0 C 22,-38 63,-45 90,-25 C 63,-4 31,4 0,0 Z" fill="#E76F51" transform="translate(20 720) rotate(-95)"/>
+<path d="M 0,0 C 32,-55 91,-65 130,-36 C 91,-6 46,6 0,0 Z" fill="#E76F51" transform="translate(1160 780) rotate(200)"/>
+<path d="M 0,0 C 28,-46 77,-55 110,-31 C 77,-6 38,6 0,0 Z" fill="#F4A261" transform="translate(1130 790) rotate(230)"/>
+<path d="M 0,0 C 25,-42 70,-50 100,-28 C 70,-5 35,5 0,0 Z" fill="#E8A0B4" transform="translate(1190 740) rotate(250)"/>
+<path d="M 0,0 C 22,-38 63,-45 90,-25 C 63,-4 31,4 0,0 Z" fill="#E76F51" transform="translate(1100 800) rotate(215)"/>
+<path d="M 0,0 C 15,-25 42,-30 60,-17 C 42,-3 21,3 0,0 Z" fill="#E8A0B4" transform="translate(610 790) rotate(-60)"/>
+<path d="M 0,0 C 18,-29 49,-35 70,-20 C 49,-4 24,4 0,0 Z" fill="#E76F51" transform="translate(640 800) rotate(-30)"/>
+<path d="M 0,0 C 20,-34 56,-40 80,-22 C 56,-4 28,4 0,0 Z" fill="#F4A261" transform="translate(330 800) rotate(-75)"/>
+<path d="M 0,0 C 18,-29 49,-35 70,-20 C 49,-4 24,4 0,0 Z" fill="#E8A0B4" transform="translate(860 800) rotate(240)"/>
+<circle cx="160" cy="760" r="5" fill="#F4A261"/>
+<circle cx="180" cy="740" r="4" fill="#E76F51"/>
+<circle cx="1080" cy="760" r="5" fill="#E8A0B4"/>
+<circle cx="1060" cy="745" r="4" fill="#F4A261"/>
+<circle cx="560" cy="790" r="4" fill="#F4A261"/>
+</g>
+<g id="titles"><title>Titles</title>
+<text id="title" x="70" y="150" font-family="C059" font-weight="700" font-size="96" fill="#1E1636">Northern Trails</text>
+<text id="tagline" x="76" y="192" font-family="Inter" font-weight="600" font-size="22" letter-spacing="7" fill="#E76F51">MTB ADVENTURE SERIES</text>
+</g>
+</svg>

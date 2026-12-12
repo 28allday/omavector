@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="900" height="600">
+  <rect id="bg" width="900" height="600" fill="#0B0E13"/>
+  <text id="title" x="60" y="120" font-family="Inter Variable" font-size="88" font-weight="800" letter-spacing="-3" fill="#F4EBDD" font-variation-settings="'wght' 800, 'opsz' 32">WILD LINES</text>
+  <text id="sub" x="60" y="165" font-family="Inter" font-size="22" font-weight="500" letter-spacing="8" fill="#27C2FF" text-transform="uppercase">Northern trails</text>
+  <text id="para" x="60" y="240" font-family="Inter" font-size="17" fill="#A7B1C1" line-height="26px" omavector:kind="area" omavector:area="60 220 400 200" omavector:align="justify">Two days on the ridge above the lake, where the trail thins to a line of cairns and the light goes long and copper before it goes at all.
+Bring water. The last spring is at the tree line.</text>
+  <path id="arc" d="M 520 420 C 600 250 800 250 860 420" fill="none" stroke="none"/>
+  <text id="onpath" font-family="Inter" font-size="26" font-weight="600" letter-spacing="2" fill="#FBBF24"><textPath href="#arc" startOffset="4%">ADVENTURE · FREEDOM · NATURE</textPath></text>
+  <text id="multi" x="520" y="500" font-family="Inter" font-size="30" font-weight="700" fill="#E7EDF7" text-anchor="middle" text-decoration="underline"><tspan x="690" y="500">EST. 2024</tspan><tspan x="690" y="540">EXPLORE FURTHER</tspan></text>
+  <text id="frac" x="60" y="520" font-family="Inter" font-size="34" fill="#FFF3E3" font-feature-settings="'frac' 1, 'tnum' 1">1/2 cup · 3/4 mile · 0123</text>
+</svg>

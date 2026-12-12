@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+ROOT="$(CDPATH='' cd -- "$(dirname -- "$0")/.." && pwd)"
+"$ROOT/bin/build"
+cd "$ROOT/pkgbuild"
+makepkg -fsi "$@"
+# makepkg installs as root via pacman; register afterwards as the invoking user.
+# Use the package's executable even when a separate local bundle shadows PATH.
+if ! /usr/bin/omavector skill --link; then
+  printf '%s\n' 'OmaVector is installed. Some agent skill links need attention; run omavector skill to inspect them.' >&2
+  exit 1
+fi

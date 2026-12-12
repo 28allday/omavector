@@ -1,0 +1,49 @@
+# Maintainer: Gavin Nugent <gavin.nugent@hey.com>
+
+pkgname=omavector
+pkgver=0.2.3
+pkgrel=1
+pkgdesc='Vector illustration, typography and export'
+arch=('x86_64' 'aarch64')
+url='https://github.com/28allday/omavector'
+license=('GPL-3.0-or-later')
+install='omavector.install'
+# Keep staged ELF fingerprints valid. Only the copied ELF files are patched.
+options=('!debug' '!strip')
+# Public platform libraries/plugins are independent system dependencies.
+# OpenColorIO and its private runtime closure are bundled by bin/stage.
+depends=('gcc-libs' 'glibc' 'lcms2' 'qpdf' 'poppler' 'poppler-glib' 'poppler-data' 'glib2' 'cairo' 'librsvg' 'gdk-pixbuf2' 'hyphen' 'libwebp' 'icu'
+         'fontconfig' 'libxkbcommon' 'libglvnd' 'vulkan-icd-loader' 'freetype2' 'harfbuzz' 'libpng' 'libjpeg-turbo'
+         'zlib' 'zlib-ng' 'openssl' 'expat' 'bzip2' 'xz' 'zstd' 'hicolor-icon-theme' 'inter-font'
+         'qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'qt6-imageformats'
+         'qt6-wayland' 'xdg-desktop-portal' 'ghostscript')
+makedepends=('gcc' 'make' 'pkgconf' 'python' 'patchelf' 'binutils' 'opencolorio' 'vulkan-headers')
+source=()
+sha256sums=()
+
+# Builds the working tree: ./bin/install and the release package both use it.
+build() {
+  cd "$startdir/.."
+  ./bin/build
+}
+
+package() {
+  cd "$startdir/.."
+  # makepkg creates pkgdir first; publish into a unique child, then copy its
+  # contents. Staging never removes or replaces an existing destination.
+  local staged="$pkgdir/.omavector-payload"
+  ./bin/stage --no-build "$staged"
+  cp -r --preserve=mode,timestamps "$staged/usr" "$pkgdir/"
+  rm -rf -- "$staged"
+
+  # This is a binary built against the current host. Record conservative
+  # minimum public package versions. Exact ELF SONAMEs are in runtime.json.
+  # Missing optional build-host packages keep their explicit base requirement.
+  local i name installed
+  for i in "${!depends[@]}"; do
+    name="${depends[$i]%%[<>=]*}"
+    if installed=$(pacman -Q "$name" 2>/dev/null); then
+      depends[$i]="$name>=${installed#* }"
+    fi
+  done
+}

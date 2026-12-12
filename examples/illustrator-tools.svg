@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" xmlns:xlink="http://www.w3.org/1999/xlink" width="800" height="600" viewBox="0 0 800 600" color-interpolation="linearRGB" color-interpolation-filters="linearRGB">
+  <metadata>
+    <omavector:document version="1" ocio-config="oma-design-v2" ocio-hash="067a52c5ce7e097f90af6ff2f83842d89fb71282662257f1607071e18b6cecc3">
+      <omavector:artboard id="artboard1" name="Artboard 1" x="0" y="0" width="800" height="600" background="#FFFFFF"/>
+    </omavector:document>
+  </metadata>
+  <g id="layer1" omavector:layer="true">
+    <title>Layer 1</title>
+    <rect id="rect2" x="57.143" y="67.857" width="257.143" height="142.857" rx="18" fill="#FFFFFF" stroke="#0B0E13" stroke-width="4"/>
+    <path id="path3" d="M419.643 67.857 C581.383 67.857 712.5 131.816 712.5 210.714" fill="none" stroke="#0B0E13" stroke-width="4" omavector:shape="arc"/>
+    <path id="path4" d="M57.143 300 L325 300 L325 532.143 L57.143 532.143 Z M57.143 377.381 L325 377.381 M57.143 454.762 L325 454.762 M124.107 300 L124.107 532.143 M191.071 300 L191.071 532.143 M258.036 300 L258.036 532.143" fill="none" stroke="#0B0E13" stroke-width="4" omavector:shape="rectgrid"/>
+    <path id="path5" d="M601.339 416.071 C601.339 432.098 586.349 445.089 567.857 445.089 C549.365 445.089 534.375 432.098 534.375 416.071 C534.375 400.045 549.365 387.054 567.857 387.054 C586.349 387.054 601.339 400.045 601.339 416.071 Z M634.821 416.071 C634.821 448.124 604.84 474.107 567.857 474.107 C530.874 474.107 500.893 448.124 500.893 416.071 C500.893 384.019 530.874 358.036 567.857 358.036 C604.84 358.036 634.821 384.019 634.821 416.071 Z M668.304 416.071 C668.304 464.15 623.332 503.125 567.857 503.125 C512.382 503.125 467.411 464.15 467.411 416.071 C467.411 367.993 512.382 329.018 567.857 329.018 C623.332 329.018 668.304 367.993 668.304 416.071 Z M701.786 416.071 C701.786 480.176 641.824 532.143 567.857 532.143 C493.89 532.143 433.929 480.176 433.929 416.071 C433.929 351.967 493.89 300 567.857 300 C641.824 300 701.786 351.967 701.786 416.071 Z M567.857 416.071 L567.857 300 M567.857 416.071 L662.559 333.997 M567.857 416.071 L701.786 416.071 M567.857 416.071 L662.559 498.146 M567.857 416.071 L567.857 532.143 M567.857 416.071 L473.155 498.146 M567.857 416.071 L433.929 416.071 M567.857 416.071 L473.155 333.997" fill="none" stroke="#0B0E13" stroke-width="4" omavector:shape="polargrid"/>
+  </g>
+</svg>

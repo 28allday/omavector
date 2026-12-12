@@ -1,0 +1,121 @@
+<RCC>
+    <qresource prefix="/scripts">
+        <file alias="selection-report.js">../examples/scripts/selection-report.js</file>
+        <file alias="outline-selection.js">../examples/scripts/outline-selection.js</file>
+        <file alias="circle-grid.js">../examples/scripts/circle-grid.js</file>
+    </qresource>
+    <qresource prefix="/hyphen">
+        <file alias="hyph_en_GB.dic">../assets/hyphen/hyph_en_GB.dic</file>
+        <file alias="hyph_en_US.dic">../assets/hyphen/hyph_en_US.dic</file>
+    </qresource>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/App">
+        <file alias="AppTitleBar.qml">qml/OmaVector/App/AppTitleBar.qml</file>
+        <file alias="MenuSep.qml">qml/OmaVector/App/MenuSep.qml</file>
+        <file alias="SMenuItem.qml">qml/OmaVector/App/SMenuItem.qml</file>
+        <file alias="StatusBar.qml">qml/OmaVector/App/StatusBar.qml</file>
+        <file alias="ScriptLibraryDialog.qml">qml/OmaVector/App/ScriptLibraryDialog.qml</file>
+        <file alias="ColorSettingsDialog.qml">qml/OmaVector/App/ColorSettingsDialog.qml</file>
+        <file alias="RecolorArtworkDialog.qml">qml/OmaVector/App/RecolorArtworkDialog.qml</file>
+        <file alias="Solid3DDialog.qml">qml/OmaVector/App/Solid3DDialog.qml</file>
+        <file alias="UserGuide.qml">qml/OmaVector/App/UserGuide.qml</file>
+        <file alias="ToolShortcuts.js">qml/OmaVector/App/ToolShortcuts.js</file>
+        <file alias="GuideContent.js">qml/OmaVector/App/GuideContent.js</file>
+        <file alias="DocumentTabs.qml">qml/OmaVector/App/DocumentTabs.qml</file>
+        <file alias="FilesDialog.qml">qml/OmaVector/App/FilesDialog.qml</file>
+        <file alias="PackageDialog.qml">qml/OmaVector/App/PackageDialog.qml</file>
+        <file alias="ShortcutsEditorDialog.qml">qml/OmaVector/App/ShortcutsEditorDialog.qml</file>
+        <file alias="VariablesDialog.qml">qml/OmaVector/App/VariablesDialog.qml</file>
+        <file alias="TransformEachDialog.qml">qml/OmaVector/App/TransformEachDialog.qml</file>
+        <file alias="AssetExportDialog.qml">qml/OmaVector/App/AssetExportDialog.qml</file>
+        <file alias="MacroDialog.qml">qml/OmaVector/App/MacroDialog.qml</file>
+        <file alias="StyledMenu.qml">qml/OmaVector/App/StyledMenu.qml</file>
+        <file alias="WorkspaceBar.qml">qml/OmaVector/App/WorkspaceBar.qml</file>
+        <file alias="qmldir">qml/OmaVector/App/qmldir</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/Assets">
+        <file alias="AssetsWorkspace.qml">qml/OmaVector/Assets/AssetsWorkspace.qml</file>
+        <file alias="BrushPresetBrowser.qml">qml/OmaVector/Assets/BrushPresetBrowser.qml</file>
+        <file alias="qmldir">qml/OmaVector/Assets/qmldir</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/Export">
+        <file alias="ExportWorkspace.qml">qml/OmaVector/Export/ExportWorkspace.qml</file>
+        <file alias="PanelSectionLite.qml">qml/OmaVector/Export/PanelSectionLite.qml</file>
+        <file alias="qmldir">qml/OmaVector/Export/qmldir</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/Illustrate">
+        <file alias="AlignPanel.qml">qml/OmaVector/Illustrate/AlignPanel.qml</file>
+        <file alias="AppearancePanel.qml">qml/OmaVector/Illustrate/AppearancePanel.qml</file>
+        <file alias="AppearanceRows.qml">qml/OmaVector/Illustrate/AppearanceRows.qml</file>
+        <file alias="ArtboardsPanel.qml">qml/OmaVector/Illustrate/ArtboardsPanel.qml</file>
+        <file alias="PanelWindow.qml">qml/OmaVector/Illustrate/PanelWindow.qml</file>
+        <file alias="BrushVariationControls.qml">qml/OmaVector/Illustrate/BrushVariationControls.qml</file>
+        <file alias="BrushOptionsBar.qml">qml/OmaVector/Illustrate/BrushOptionsBar.qml</file>
+        <file alias="ColorEditor.qml">qml/OmaVector/Illustrate/ColorEditor.qml</file>
+        <file alias="ColorGuidePanel.qml">qml/OmaVector/Illustrate/ColorGuidePanel.qml</file>
+        <file alias="ColorPopup.qml">qml/OmaVector/Illustrate/ColorPopup.qml</file>
+        <file alias="ContextOptionsBar.qml">qml/OmaVector/Illustrate/ContextOptionsBar.qml</file>
+        <file alias="DocumentArea.qml">qml/OmaVector/Illustrate/DocumentArea.qml</file>
+        <file alias="GradientEditor.qml">qml/OmaVector/Illustrate/GradientEditor.qml</file>
+        <file alias="FreeformEditor.qml">qml/OmaVector/Illustrate/FreeformEditor.qml</file>
+        <file alias="HistoryPanel.qml">qml/OmaVector/Illustrate/HistoryPanel.qml</file>
+        <file alias="IllustrateWorkspace.qml">qml/OmaVector/Illustrate/IllustrateWorkspace.qml</file>
+        <file alias="ObjectTreeRow.qml">qml/OmaVector/Illustrate/ObjectTreeRow.qml</file>
+        <file alias="ObjectsPanel.qml">qml/OmaVector/Illustrate/ObjectsPanel.qml</file>
+        <file alias="PanelSection.qml">qml/OmaVector/Illustrate/PanelSection.qml</file>
+        <file alias="PathfinderPanel.qml">qml/OmaVector/Illustrate/PathfinderPanel.qml</file>
+        <file alias="PatternSwatch.qml">qml/OmaVector/Illustrate/PatternSwatch.qml</file>
+        <file alias="PropertiesPanel.qml">qml/OmaVector/Illustrate/PropertiesPanel.qml</file>
+        <file alias="RightDock.qml">qml/OmaVector/Illustrate/RightDock.qml</file>
+        <file alias="SeparationsPanel.qml">qml/OmaVector/Illustrate/SeparationsPanel.qml</file>
+        <file alias="SwatchButton.qml">qml/OmaVector/Illustrate/SwatchButton.qml</file>
+        <file alias="SwatchStrip.qml">qml/OmaVector/Illustrate/SwatchStrip.qml</file>
+        <file alias="SymbolSwatch.qml">qml/OmaVector/Illustrate/SymbolSwatch.qml</file>
+        <file alias="ToolDock.qml">qml/OmaVector/Illustrate/ToolDock.qml</file>
+        <file alias="TransformPanel.qml">qml/OmaVector/Illustrate/TransformPanel.qml</file>
+        <file alias="qmldir">qml/OmaVector/Illustrate/qmldir</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/Typography">
+        <file alias="CharacterPanel.qml">qml/OmaVector/Typography/CharacterPanel.qml</file>
+        <file alias="DocumentFontsDialog.qml">qml/OmaVector/Typography/DocumentFontsDialog.qml</file>
+        <file alias="GlyphsPanel.qml">qml/OmaVector/Typography/GlyphsPanel.qml</file>
+        <file alias="OpenTypePanel.qml">qml/OmaVector/Typography/OpenTypePanel.qml</file>
+        <file alias="OutlinePane.qml">qml/OmaVector/Typography/OutlinePane.qml</file>
+        <file alias="ParagraphPanel.qml">qml/OmaVector/Typography/ParagraphPanel.qml</file>
+        <file alias="TabRuler.qml">qml/OmaVector/Typography/TabRuler.qml</file>
+        <file alias="TextStylesStrip.qml">qml/OmaVector/Typography/TextStylesStrip.qml</file>
+        <file alias="TypeOptionsBar.qml">qml/OmaVector/Typography/TypeOptionsBar.qml</file>
+        <file alias="TypographyWorkspace.qml">qml/OmaVector/Typography/TypographyWorkspace.qml</file>
+        <file alias="qmldir">qml/OmaVector/Typography/qmldir</file>
+    </qresource>
+    <qresource prefix="/qml/OmaVector/Ui">
+        <file alias="PixelGrid.qml">qml/OmaVector/Ui/PixelGrid.qml</file>
+        <file alias="ComboField.qml">qml/OmaVector/Ui/ComboField.qml</file>
+        <file alias="ContextMenu.qml">qml/OmaVector/Ui/ContextMenu.qml</file>
+        <file alias="TextMenu.qml">qml/OmaVector/Ui/TextMenu.qml</file>
+        <file alias="DockHeader.qml">qml/OmaVector/Ui/DockHeader.qml</file>
+        <file alias="EmptyState.qml">qml/OmaVector/Ui/EmptyState.qml</file>
+        <file alias="Icon.qml">qml/OmaVector/Ui/Icon.qml</file>
+        <file alias="IconButton.qml">qml/OmaVector/Ui/IconButton.qml</file>
+        <file alias="Icons.qml">qml/OmaVector/Ui/Icons.qml</file>
+        <file alias="MenuAction.qml">qml/OmaVector/Ui/MenuAction.qml</file>
+        <file alias="ScrollBar.qml">qml/OmaVector/Ui/ScrollBar.qml</file>
+        <file alias="ScrollStrip.qml">qml/OmaVector/Ui/ScrollStrip.qml</file>
+        <file alias="SearchField.qml">qml/OmaVector/Ui/SearchField.qml</file>
+        <file alias="SegmentedControl.qml">qml/OmaVector/Ui/SegmentedControl.qml</file>
+        <file alias="SliderField.qml">qml/OmaVector/Ui/SliderField.qml</file>
+        <file alias="SplitterHandle.qml">qml/OmaVector/Ui/SplitterHandle.qml</file>
+        <file alias="SystemFileDialog.qml">qml/OmaVector/Ui/SystemFileDialog.qml</file>
+        <file alias="TabButton.qml">qml/OmaVector/Ui/TabButton.qml</file>
+        <file alias="Theme.qml">qml/OmaVector/Ui/Theme.qml</file>
+        <file alias="Tip.qml">qml/OmaVector/Ui/Tip.qml</file>
+        <file alias="Toggle.qml">qml/OmaVector/Ui/Toggle.qml</file>
+        <file alias="ToolButton.qml">qml/OmaVector/Ui/ToolButton.qml</file>
+        <file alias="Tooltip.qml">qml/OmaVector/Ui/Tooltip.qml</file>
+        <file alias="UnitField.qml">qml/OmaVector/Ui/UnitField.qml</file>
+        <file alias="ValueField.qml">qml/OmaVector/Ui/ValueField.qml</file>
+        <file alias="qmldir">qml/OmaVector/Ui/qmldir</file>
+    </qresource>
+</RCC>

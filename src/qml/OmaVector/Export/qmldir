@@ -1,0 +1,3 @@
+module OmaVector.Export
+ExportWorkspace 1.0 ExportWorkspace.qml
+PanelSectionLite 1.0 PanelSectionLite.qml

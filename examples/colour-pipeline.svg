@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="840" height="580" viewBox="0 0 840 580">
+<metadata><omavector:document version="1" color-profile="Display P3" ocio-config="oma-design-v2"><omavector:artboard id="ab1" name="Colour pipeline" x="0" y="0" width="840" height="580" background="#F5F3EC"/></omavector:document></metadata>
+<defs><linearGradient id="ramp"><stop stop-color="#E74642"/><stop offset="0.5" stop-color="#794FC4"/><stop offset="1" stop-color="#19B797"/></linearGradient><filter id="soft"><feGaussianBlur stdDeviation="3"/></filter></defs>
+<g font-family="Inter" fill="#25474C">
+<text x="44" y="62" font-size="28" font-weight="700">One colour pipeline.</text>
+<text x="44" y="89" font-size="13">Display P3 artwork · managed sRGB preview · Oma Design v2</text>
+<text x="44" y="133" font-size="11" font-weight="600">SOLID COLOURS AND A SMOOTH RAMP</text>
+<rect x="44" y="151" width="132" height="76" rx="8" fill="#FF3429"/>
+<rect x="188" y="151" width="132" height="76" rx="8" fill="#26D887"/>
+<rect x="332" y="151" width="132" height="76" rx="8" fill="#5475F4"/>
+<rect x="480" y="151" width="316" height="76" rx="8" fill="url(#ramp)"/>
+<text x="44" y="271" font-size="11" font-weight="600">SAME PIXEL NUMBERS · DIFFERENT EMBEDDED IMAGE PROFILES</text>
+<rect x="44" y="287" width="344" height="114" rx="8" fill="#FFFFFF"/>
+<rect x="408" y="287" width="388" height="114" rx="8" fill="#FFFFFF"/>
+<image x="56" y="297" width="316" height="82" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABAEAYAAACCRqM8AAABIGlDQ1BzUkdCAAAYlWNgYHzAAAQsDgwMuXklRUHuTgoRkVEKDEggMbm4gAEv+HaNgRFEX9YNLGHjxq8WA3AVAS0E0n+AWCQdzGYUALGTIGwVELu8pKAEyLYAsZMLikBsHyBbKTkjMQXIBrlPpygkyBnIngNkK6QjsZOQ2CmpxclA9h4gWwXhz/z5DAwWXxgYmCcixJKmMTBsb2dgkLiDEFNZyMDA38rAsO0yQuyzP9jvjGKHcnNKk6F+AonwpOaFBgNpNiCWYfBj0GdwZGAoTjM2gqjgcWBgYL37//9nLQYG9kkMDH/7////vej//7+Lge64xcBwoL0gsSgRrJYZiJnS0hgYPi1nYOCNZGAQvgAMtmgc9nGA7StmCGJwZ3ACAHssTnV9IHqGAAAACXBIWXMAAA9hAAAPYQGoP6dpAAABH0lEQVR4nO3WsW2DUBRA0YfCHC69QHbygmkykT2GU4QKicaRgqV7TvP1ETxRfK5Yvj6vt8v3OjPLY2ZmZrnv1u367PZH9x3uzfvT8+a957zDc/LiufnfeevvZluAFAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAMAGAsO3L/3ie+xrAGfwBQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQJgAQNgPKQ94A0O2Z/gAAAAASUVORK5CYII="/>
+<image x="420" y="297" width="364" height="82" preserveAspectRatio="none" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAABAEAYAAACCRqM8AAABMWlDQ1BEaXNwbGF5IFAzAAAYlWNgYHzDAAQsDgwMuXklRUHuTgoRkVEKDEggMbm4gAEv+HaNgRFEX9YNLGHjxq8WA3AVAS0E0n+AWCQdzGYUALGTIGwVELu8pKAEyLYAsZMLikBsHyBbKTkjMQXIBrlPpygkyBnIngNkK6QjsZOQ2CmpxclA9h4g2wDhz+a7DAy2+/7//78bIea1n4FhoznQeTsRYhrWDAyCQP+dOI0Q++wP9juj2KHcnNJkqJ9AIjypeaHBQJoNiGUY/Bj0GRwZGIrTjI0gKngcGBhY7/7//1mLgYF9EgPD3/7//38v+v//72IGBuZbDAwH2gsSixLBapmBmCktjYHh03IGBt5IBgbhC0B3ReOwTwRsnwtDJkMxQwFDDkMiQyWDAkMAgzEAQVxSw3QowgcAAAAJcEhZcwAAD2EAAA9hAag/p2kAAAEfSURBVHic7daxbYNQFEDRh8IcLr1AdvKCaTKRPYZThAqJxpGCpXtO8/URPFF8rli+Pq+3y/c6M8tjZmZmue/W7frs9kf3He7N+9Pz5r3nvMNz8uK5+d956+9mW4AUAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYAwAYCw7cv/eJ77GsAZ/AFAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABAmABA2A8pD3gDQ7Zn+AAAAABJRU5ErkJggg=="/>
+<text x="56" y="394" font-size="11">sRGB image</text><text x="420" y="394" font-size="11">Display P3 image</text>
+<text x="44" y="443" font-size="11" font-weight="600">TRANSPARENCY AND BLUR</text>
+<circle cx="80" cy="485" r="25" fill="#F04945" opacity="0.6"/>
+<circle cx="112" cy="485" r="25" fill="#357CDA" opacity="0.6" filter="url(#soft)"/>
+<text x="170" y="479" font-size="13">View → Soft Proof → Gamut Warning highlights clipped colours.</text>
+<text x="170" y="503" font-size="13">Grayscale changes the view; exports retain their chosen output colour.</text>
+<text x="44" y="552" font-size="11">File → Colour Settings · Export → Output colour · RGB numbers stay editable</text>
+</g></svg>

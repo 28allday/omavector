@@ -1,0 +1,12 @@
+#!/usr/bin/env sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+if [ "${1:-}" = "--help" ] || [ "${1:-}" = "-h" ] || [ "$#" = 0 ]; then
+  exec python3 "$ROOT/tools/stage-package.py" "$@"
+fi
+if [ "${1:-}" = "--no-build" ]; then
+  shift
+else
+  "$ROOT/bin/build"
+fi
+exec python3 "$ROOT/tools/stage-package.py" "$@"

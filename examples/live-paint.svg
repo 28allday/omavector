@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="1200" height="780" viewBox="0 0 1200 780">
+  <title>Live Paint — move the divider</title>
+  <g id="demo" omavector:layer="true">
+    <rect id="paper" width="1200" height="780" fill="#F5F1E8" omavector:locked="true"/>
+    <text id="eyebrow" x="70" y="75" font-family="Inter" font-size="16" letter-spacing="3" fill="#496261">OMAVECTOR / LIVE PAINT</text>
+    <text id="heading" x="70" y="140" font-family="Inter" font-size="48" font-weight="700" fill="#173C3B">Colour that follows your drawing.</text>
+    <g id="live-circle" transform="translate(60 190)" omavector:live-paint="0">
+      <title>Live Paint — circle and divider</title>
+      <path id="left-fill" d="M220 50 A170 170 0 0 0 220 390 Z" fill="#58A6A0" omavector:live-face="c1,e2+#0" omavector:live-order="1"/>
+      <path id="right-fill" d="M220 50 A170 170 0 0 1 220 390 Z" fill="#F4AD87" omavector:live-face="c1,e2-#0" omavector:live-order="2"/>
+      <ellipse id="circle-boundary" cx="220" cy="220" rx="170" ry="170" fill="none" stroke="#173C3B" stroke-width="7" omavector:live-source="1"><title>Circle boundary</title></ellipse>
+      <path id="divider" d="M220 25V415" fill="none" stroke="#173C3B" stroke-width="7" stroke-linecap="round" omavector:live-source="2"><title>Move this divider with Direct Selection</title></path>
+    </g>
+    <text id="step1" x="600" y="290" font-family="Inter" font-size="25" font-weight="600" fill="#173C3B">1. Select the divider</text>
+    <text id="hint1" x="600" y="330" font-family="Inter" font-size="20" fill="#496261">Use Direct Selection (A), then drag.</text>
+    <text id="step2" x="600" y="410" font-family="Inter" font-size="25" font-weight="600" fill="#173C3B">2. Watch both fills follow</text>
+    <text id="hint2" x="600" y="450" font-family="Inter" font-size="20" fill="#496261">The original curves stay editable.</text>
+    <text id="step3" x="600" y="530" font-family="Inter" font-size="25" font-weight="600" fill="#173C3B">3. Try another colour</text>
+    <text id="hint3" x="600" y="570" font-family="Inter" font-size="20" fill="#496261">Choose a default fill, then bucket (Shift+K).</text>
+    <path id="rule" d="M70 665H1130" stroke="#C8D4CB" stroke-width="2"/>
+    <text id="footer" x="70" y="715" font-family="Inter" font-size="18" fill="#496261">Object → Live Paint: Make · Expand to Paths · Release Boundaries</text>
+  </g>
+</svg>

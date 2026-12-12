@@ -1,0 +1,3 @@
+module OmaVector.Assets
+BrushPresetBrowser 1.0 BrushPresetBrowser.qml
+AssetsWorkspace 1.0 AssetsWorkspace.qml

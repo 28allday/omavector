@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <g id="bg"><title>Background</title>
+    <rect id="sky" x="0" y="0" width="1200" height="800" fill="#FFF3E3"/>
+    <path id="mountainsBack" d="M0 520 L180 300 L320 420 L480 240 L640 400 L800 260 L960 380 L1200 300 L1200 800 L0 800 Z" fill="#5B3B8C" opacity="0.8"/>
+    <path id="mountainsFront" d="M0 620 L140 470 L300 560 L440 430 L620 580 L780 460 L940 560 L1200 480 L1200 800 L0 800 Z" fill="#2A1E3F"/>
+    <circle id="sun" cx="900" cy="230" r="70" fill="#F4A261"/>
+  </g>
+  <g id="art"><title>Artwork</title>
+    <path id="trail" d="M60 760 C 260 700, 340 640, 520 690 S 800 620, 1140 700" fill="none" stroke="#27C2FF" stroke-width="10" stroke-linecap="round"/>
+    <ellipse id="lake" cx="640" cy="720" rx="180" ry="36" fill="#27C2FF" opacity="0.5"/>
+    <rect id="cabin" x="180" y="600" width="90" height="70" rx="6" fill="#E7EDF7" stroke="#0B0E13" stroke-width="3"/>
+    <path id="roof" d="M165 605 L225 545 L285 605 Z" fill="#EF4444" stroke="#0B0E13" stroke-width="3"/>
+    <text id="title" x="80" y="140" font-family="Inter" font-size="88" font-weight="700" fill="#0B0E13">Northern Trails</text>
+    <text id="sub" x="84" y="190" font-family="Inter" font-size="24" fill="#5B3B8C" letter-spacing="6">MTB ADVENTURE SERIES</text>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=OmaVector
+GenericName=Vector Graphics Editor
+Comment=Vector illustration, typography and export
+Exec=omavector %f
+Icon=omavector
+Terminal=false
+Categories=Graphics;VectorGraphics;
+MimeType=image/svg+xml;image/svg+xml-compressed;application/pdf;application/postscript;application/illustrator;application/vnd.adobe.illustrator;
+StartupWMClass=omavector

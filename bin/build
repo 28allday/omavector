@@ -1,0 +1,19 @@
+#!/usr/bin/env sh
+set -eu
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+BUILD_DIR="$ROOT/build"
+if command -v qmake6 >/dev/null 2>&1; then QMAKE=qmake6
+elif command -v qmake >/dev/null 2>&1; then QMAKE=qmake
+else echo "qmake6 or qmake is required to build omavector." >&2; exit 1; fi
+# Icons.qml is generated from src/icons/*.svg; regenerate when stale.
+if [ -n "$(find "$ROOT/src/icons" -name '*.svg' -newer "$ROOT/src/qml/OmaVector/Ui/Icons.qml" 2>/dev/null)" ] \
+   || [ ! -f "$ROOT/src/qml/OmaVector/Ui/Icons.qml" ]; then
+  python3 "$ROOT/tools/gen-icons.py"
+fi
+mkdir -p "$BUILD_DIR"
+cd "$BUILD_DIR"
+"$QMAKE" "$ROOT/omavector.pro"
+python3 "$ROOT/tools/build-provenance.py" begin --build "$BUILD_DIR"
+make -j"${OMAVECTOR_BUILD_JOBS:-4}"
+python3 "$ROOT/tools/build-provenance.py" finish --build "$BUILD_DIR"
+echo "Built $BUILD_DIR/omavector"

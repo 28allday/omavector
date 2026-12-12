@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="1200" height="800" viewBox="0 0 1200 800">
+  <g id="bg"><title>Background</title>
+    <rect id="paper" x="0" y="0" width="1200" height="800" fill="#F6F1E7"/>
+    <rect id="band" x="0" y="560" width="1200" height="240" fill="#2A1E3F"/>
+  </g>
+  <g id="art"><title>Artwork</title>
+    <rect id="plate" x="180" y="120" width="520" height="300" rx="28" fill="#F4A261" stroke="#FFFFFF" stroke-width="18" stroke-linejoin="round" paint-order="stroke">
+      <omavector:appearance>
+        <omavector:stroke stroke="#2A1E3F" stroke-width="4"/>
+        <omavector:effect type="drop-shadow" dx="0" dy="14" blur="22" color="#2A1E3F" opacity="0.45"/>
+        <omavector:effect type="offset" on="extra:0" distance="10" round="1"/>
+      </omavector:appearance>
+    </rect>
+    <text id="title" x="440" y="290" font-family="Inter" font-size="112" font-weight="800" text-anchor="middle" fill="#FFFFFF" stroke="#2A1E3F" stroke-width="4" stroke-linejoin="round" paint-order="stroke">OMA
+      <omavector:appearance>
+        <omavector:stroke stroke="#2A1E3F" stroke-width="14" stroke-linejoin="round" enabled="true"/>
+        <omavector:stroke stroke="#FFFFFF" stroke-width="8" stroke-linejoin="round"/>
+        <omavector:effect type="outer-glow" blur="18" color="#FFE066" opacity="0.9"/>
+      </omavector:appearance>
+    </text>
+    <text id="sub" x="440" y="372" font-family="Inter" font-size="30" text-anchor="middle" letter-spacing="10" fill="#2A1E3F">STACKED BADGE</text>
+    <path id="star" d="M 900 150 L 936 240 L 1030 246 L 956 306 L 980 398 L 900 348 L 820 398 L 844 306 L 770 246 L 864 240 Z" fill="#EF4444" stroke="#2A1E3F" stroke-width="6" stroke-linejoin="round">
+      <omavector:appearance>
+        <omavector:fill fill="#FFE066" fill-opacity="0.85" style="mix-blend-mode:overlay"/>
+        <omavector:effect type="round-corners" radius="16"/>
+        <omavector:effect type="transform" copies="2" dx="-26" dy="26" angle="0" scale="72"/>
+      </omavector:appearance>
+    </path>
+    <ellipse id="glow" cx="300" cy="670" rx="150" ry="70" fill="#27C2FF">
+      <omavector:appearance>
+        <omavector:effect type="feather" radius="40"/>
+      </omavector:appearance>
+    </ellipse>
+    <rect id="chip" x="560" y="620" width="200" height="100" rx="12" fill="#E7EDF7">
+      <omavector:appearance>
+        <omavector:effect type="inner-shadow" dx="3" dy="3" blur="6" color="#000000" opacity="0.5"/>
+        <omavector:effect type="inner-glow" blur="8" color="#FFFFFF" opacity="0.8"/>
+      </omavector:appearance>
+    </rect>
+    <rect id="offsetBox" x="860" y="620" width="120" height="100" fill="none" stroke="#FFE066" stroke-width="3">
+      <omavector:appearance>
+        <omavector:stroke stroke="#27C2FF" stroke-width="3" stroke-dasharray="8 6"/>
+        <omavector:effect type="offset" distance="18" round="1"/>
+        <omavector:effect type="drop-shadow" on="extra:0" dx="4" dy="4" blur="6" color="#27C2FF" opacity="0.8"/>
+      </omavector:appearance>
+    </rect>
+    <text id="tint" x="1040" y="690" font-family="Inter" font-size="40" font-weight="700" fill="#F4A261">blur
+      <omavector:appearance>
+        <omavector:effect type="blur" radius="5"/>
+      </omavector:appearance>
+    </text>
+  </g>
+</svg>

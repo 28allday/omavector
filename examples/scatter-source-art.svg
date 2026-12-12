@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="840" height="760" viewBox="0 0 840 760">
+  <title>Small artwork, full character</title>
+  <defs>
+    <linearGradient id="fern"><stop stop-color="#196b60"/><stop offset="1" stop-color="#aad28e"/></linearGradient>
+    <linearGradient id="warm"><stop stop-color="#e9ad55"/><stop offset="1" stop-color="#dc735c"/></linearGradient>
+    <linearGradient id="fade"><stop stop-color="white"/><stop offset="1" stop-color="#404040"/></linearGradient>
+    <clipPath id="leaf-cut"><path d="M 0 12 Q 14 -8 38 12 Q 14 32 0 12 Z"/></clipPath>
+    <mask id="glass-fade" maskContentUnits="objectBoundingBox"><rect width="1" height="1" fill="url(#fade)"/></mask>
+    <symbol id="cut-leaf">
+      <title>Cut-paper leaves</title>
+      <g clip-path="url(#leaf-cut)">
+        <rect width="38" height="24" fill="url(#fern)"/>
+        <path d="M 3 12 L 34 12 M 13 12 L 8 6 M 21 12 L 16 4 M 17 12 L 11 19 M 27 12 L 23 18" fill="none" stroke="#eff4d7" stroke-width="1.3"/>
+      </g>
+    </symbol>
+    <symbol id="glass-petals">
+      <title>Glass petals</title>
+      <g opacity="0.72" mask="url(#glass-fade)">
+        <ellipse cx="12" cy="14" rx="12" ry="14" fill="#488e9d"/>
+        <ellipse cx="27" cy="14" rx="12" ry="14" fill="#dc8467"/>
+        <circle cx="19.5" cy="14" r="5" fill="#f8e6ae"/>
+      </g>
+    </symbol>
+    <symbol id="lantern-part">
+      <rect width="26" height="32" rx="8" fill="url(#warm)"/>
+      <path d="M 7 7 L 7 25 M 13 5 L 13 27 M 19 7 L 19 25" fill="none" stroke="#fff0c2" stroke-width="1"/>
+      <rect x="8" y="-2" width="10" height="4" rx="1" fill="#486e68"/>
+    </symbol>
+    <symbol id="soft-lantern">
+      <title>Soft lanterns</title>
+      <g>
+        <omavector:appearance><omavector:effect type="drop-shadow" dx="2" dy="7" blur="3" opacity=".25" color="#30443c"/></omavector:appearance>
+        <use href="#lantern-part"/>
+      </g>
+    </symbol>
+    <symbol id="echo-tile">
+      <title>Echo tiles</title>
+      <g>
+        <omavector:appearance><omavector:effect type="transform" copies="2" dx="4" dy="5" scale="82"/></omavector:appearance>
+        <rect width="22" height="22" rx="5" fill="#638c83" stroke="#edf1d9" stroke-width="1">
+          <omavector:appearance><omavector:effect on="fill" type="offset" distance="2" round="1"/></omavector:appearance>
+        </rect>
+        <circle cx="11" cy="11" r="4" fill="#e9c47d"/>
+      </g>
+    </symbol>
+  </defs>
+  <metadata>
+    <omavector:document>
+      <omavector:brush-preset name="Cut-paper leaves" brush="scatter cut-leaf 1 1.65 0 1 0 none 0.15 0.12 0.2 12 73"/>
+      <omavector:brush-preset name="Glass petals" brush="scatter glass-petals 1 1.65 0 1 0 none"/>
+      <omavector:brush-preset name="Soft lanterns" brush="scatter soft-lantern 1 2.25 0 0 0 none 0.12 0.1 0.1 8 73"/>
+      <omavector:brush-preset name="Echo tiles" brush="scatter echo-tile 1 2.65 0 1 0 none"/>
+    </omavector:document>
+  </metadata>
+  <g id="artwork" omavector:layer="true">
+    <rect width="840" height="760" fill="#f5f3ec"/>
+    <text x="48" y="58" font-family="Inter" font-size="28" font-weight="700" fill="#193b32">Small artwork, full character</text>
+    <text x="48" y="86" font-family="Inter" font-size="14" fill="#53675f">Scatter keeps the details inside your source symbols.</text>
+
+    <text x="48" y="134" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">01  Cut-paper leaves</text>
+    <text x="792" y="134" text-anchor="end" font-family="Inter" font-size="12" fill="#53675f">Clips + gradients</text>
+    <path id="leaves" d="M 78 197 C 245 126 500 255 756 182" fill="none" stroke="#196b60" omavector:brush="scatter cut-leaf 1 1.65 0 1 0 none 0.15 0.12 0.2 12 73"/>
+    <path d="M 48 251 L 792 251" fill="none" stroke="#d4dcd2"/>
+
+    <text x="48" y="286" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">02  Glass petals</text>
+    <text x="792" y="286" text-anchor="end" font-family="Inter" font-size="12" fill="#53675f">Masks + group opacity</text>
+    <path id="petals" d="M 78 344 C 245 292 500 402 756 334" fill="none" stroke="#488e9d" omavector:brush="scatter glass-petals 1 1.65 0 1 0 none"/>
+    <path d="M 48 402 L 792 402" fill="none" stroke="#d4dcd2"/>
+
+    <text x="48" y="437" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">03  Soft lanterns</text>
+    <text x="792" y="437" text-anchor="end" font-family="Inter" font-size="12" fill="#53675f">Nested symbols + shadows</text>
+    <path id="lanterns" d="M 78 488 C 245 534 500 450 756 493" fill="none" stroke="#dc735c" omavector:brush="scatter soft-lantern 1 2.25 0 0 0 none 0.12 0.1 0.1 8 73"/>
+    <path d="M 48 553 L 792 553" fill="none" stroke="#d4dcd2"/>
+
+    <text x="48" y="588" font-family="Inter" font-size="13" font-weight="600" fill="#193b32">04  Echo tiles</text>
+    <text x="792" y="588" text-anchor="end" font-family="Inter" font-size="12" fill="#53675f">Source offsets + transform copies</text>
+    <path id="echoes" d="M 78 642 C 245 590 500 695 756 632" fill="none" stroke="#638c83" omavector:brush="scatter echo-tile 1 2.65 0 1 0 none"/>
+    <text x="48" y="726" font-family="Inter" font-size="12" fill="#53675f">Assets → Brushes has all four presets. Apply to a path, or choose Paint to draw with one.</text>
+  </g>
+</svg>

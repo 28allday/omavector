@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="920" height="640" viewBox="0 0 920 640">
+  <title>Detail along the curve</title>
+  <defs>
+    <linearGradient id="silk"><stop stop-color="#217a81"/><stop offset="1" stop-color="#c9b46c"/></linearGradient>
+    <pattern id="weave" patternUnits="userSpaceOnUse" width="1" height="1"><rect width=".2" height="1" fill="#f4eee0"/></pattern>
+    <clipPath id="cut"><path clip-rule="evenodd" d="M 0 0 H 40 V 24 H 0 Z M 10 6 H 30 V 18 H 10 Z"/></clipPath>
+    <pattern id="printed" patternUnits="userSpaceOnUse" width="16" height="16">
+      <rect width="16" height="16" fill="#e7cda0"/>
+      <circle cx="4" cy="4" r="2" fill="#217a81"><omavector:appearance><omavector:effect on="fill" type="offset" distance="1"/><omavector:effect type="transform" copies="1" dx="8" dy="8"/></omavector:appearance></circle>
+    </pattern>
+    <mask id="window" x="0" y="0" width="1" height="1" maskContentUnits="objectBoundingBox">
+      <rect x=".12" y=".12" width=".25" height=".65" fill="white"><omavector:appearance><omavector:effect on="fill" type="offset" distance=".05"/><omavector:effect type="transform" copies="1" dx=".5" dy="0"/></omavector:appearance></rect>
+    </mask>
+    <symbol id="woven"><title>Fine weave</title><rect width="240" height="24" fill="url(#silk)"/><rect width="240" height="24" fill="url(#weave)"/><path d="M 0 2 H 240 M 0 22 H 240" fill="none" stroke="#194e57" stroke-width="1"/></symbol>
+    <symbol id="cut-links"><title>Cut links</title><g clip-path="url(#cut)"><rect width="40" height="24" fill="#217a81"/><path d="M 0 0 L 40 24 M 0 24 L 40 0" stroke="#d3ab64" stroke-width="5"/></g></symbol>
+    <symbol id="printed-windows"><title>Printed windows</title><rect width="48" height="28" fill="url(#printed)" mask="url(#window)"/></symbol>
+    <symbol id="curved-letters"><title>Curved letters</title><text font-family="Inter" font-size="16" fill="#217a81"><textPath href="#letter-baseline">Cu<tspan fill="#b37e35" font-weight="700">rved</tspan></textPath></text><path id="letter-baseline" d="M 0 18 Q 25 -3 58 18" fill="none" display="none"/></symbol>
+  </defs>
+  <metadata><omavector:document>
+    <omavector:brush-preset name="Fine weave" brush="art woven 1.6 1 0 1 0 none"/>
+    <omavector:brush-preset name="Cut links" brush="pattern cut-links 1.5 1 0 1 0 none"/>
+    <omavector:brush-preset name="Printed windows" brush="scatter printed-windows 1.5 1.4 0 1 0 none"/>
+    <omavector:brush-preset name="Curved letters" brush="scatter curved-letters 1.3 1.7 0 1 0 none"/>
+  </omavector:document></metadata>
+  <g id="artwork" omavector:layer="true">
+    <rect width="920" height="640" fill="#f4f0e6"/>
+    <text x="40" y="52" font-family="Inter" font-size="30" font-weight="700" fill="#194e57">Detail along the curve</text>
+    <text x="40" y="80" font-family="Inter" font-size="14" fill="#65736e">Four brush presets to edit, enlarge and share.</text>
+    <g font-family="Inter" font-size="13" fill="#194e57">
+      <text x="40" y="129" font-weight="600">01  Fine weave</text><text x="40" y="150" font-size="12" fill="#65736e">Zoom in for finer detail</text>
+      <path id="detail" d="M 275 152 C 450 85 645 225 865 140" fill="none" stroke="#217a81" omavector:brush="art woven 1.6 1 0 1 0 none"/>
+      <path d="M 40 210 H 880" fill="none" stroke="#d5dbce"/>
+      <text x="40" y="253" font-weight="600">02  Cut links</text><text x="40" y="274" font-size="12" fill="#65736e">Vector shapes and cutouts</text>
+      <path id="links" d="M 275 278 C 455 210 650 340 865 264" fill="none" stroke="#217a81" omavector:brush="pattern cut-links 1.5 1 0 1 0 none"/>
+      <path d="M 40 334 H 880" fill="none" stroke="#d5dbce"/>
+      <text x="40" y="377" font-weight="600">03  Printed windows</text><text x="40" y="398" font-size="12" fill="#65736e">Effects in tiles and masks</text>
+      <path id="windows" d="M 300 403 C 475 338 650 465 845 388" fill="none" stroke="#217a81" omavector:brush="scatter printed-windows 1.5 1.4 0 1 0 none"/>
+      <path d="M 40 458 H 880" fill="none" stroke="#d5dbce"/>
+      <text x="40" y="501" font-weight="600">04  Curved letters</text><text x="40" y="522" font-size="12" fill="#65736e">Text paths travel with presets</text>
+      <path id="letters" d="M 315 531 C 470 465 660 584 835 516" fill="none" stroke="#217a81" omavector:brush="scatter curved-letters 1.3 1.7 0 1 0 none"/>
+    </g>
+    <text x="40" y="611" font-family="Inter" font-size="12" fill="#65736e">Find these in Assets → Brushes. Use Expand Brush before sharing with other SVG viewers.</text>
+  </g>
+</svg>

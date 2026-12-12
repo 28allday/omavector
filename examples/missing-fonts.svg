@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="840" height="600" viewBox="0 0 840 600">
+  <title>A typeface away</title>
+  <metadata><omavector:document>
+    <omavector:text-style name="Field notes heading" family="OmaVector Missing Display" size="58" weight="700"/>
+    <omavector:text-style name="Field notes body" family="OmaVector Missing Book" size="20" weight="400" leading="30"/>
+  </omavector:document></metadata>
+  <g id="artwork" omavector:layer="true">
+    <rect width="840" height="600" fill="#f5f3ec"/>
+    <text x="48" y="58" font-family="Inter" font-size="14" letter-spacing="2" fill="#59716c">OMAVECTOR / FONT REPLACEMENT SAMPLE</text>
+    <text id="headline" x="48" y="148" font-family="OmaVector Missing Display" font-size="58" font-weight="700" fill="#24494b">Field <tspan font-family="OmaVector Missing Book" font-style="italic" fill="#b97050">notes</tspan></text>
+    <path d="M 48 178 H 792" fill="none" stroke="#bfcfc4"/>
+    <text id="body" x="48" y="228" font-family="OmaVector Missing Book" font-size="20" line-height="30px" fill="#24494b" omavector:kind="area" omavector:area="48 202 590 200">A letter carries more than its words. Its width, rhythm and spacing shape the way a page feels.
+Choose a replacement family and compare the sample. The italic accent, colours and type sizes stay with the artwork.</text>
+    <text x="48" y="474" font-family="Inter" font-size="14" fill="#59716c">This file deliberately requests two fictional fonts.</text>
+    <text x="48" y="500" font-family="Inter" font-size="14" fill="#59716c">Open Type → Document Fonts to replace them with fonts installed on your system.</text>
+    <text x="48" y="544" font-family="Inter" font-size="12" fill="#59716c">The two saved text styles are updated with the artwork. Undo restores the original families.</text>
+  </g>
+</svg>

@@ -1,0 +1,12 @@
+/build/
+/build-deps/
+/pkgbuild/pkg/
+/pkgbuild/src/
+*.pkg.tar.*
+/pkgbuild/SHA256SUMS
+*.o
+moc_*
+qrc_*
+.qmake.stash
+Makefile
+__pycache__/

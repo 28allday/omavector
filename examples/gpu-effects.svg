@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="760" height="690" viewBox="0 0 760 690">
+<title>GPU effects, masks and compositing</title>
+<defs>
+<linearGradient id="color"><stop stop-color="#8d30c8"/><stop offset="1" stop-color="#22caaa"/></linearGradient>
+<linearGradient id="coverage"><stop stop-color="black"/><stop offset="1" stop-color="white"/></linearGradient>
+<clipPath id="clip"><circle cx="107" cy="78" r="66"/></clipPath>
+<mask id="mask" maskUnits="userSpaceOnUse" x="0" y="0" width="220" height="165"><rect width="220" height="165" fill="url(#coverage)"/><circle cx="80" cy="80" r="30" fill="red" opacity=".6"/></mask>
+</defs>
+<rect width="760" height="690" fill="#e1e7ef"/>
+
+<g transform="translate(20 20)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="blur" radius="14"/></omavector:appearance></rect></g>
+<g transform="translate(270 20)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="drop-shadow" dx="9" dy="13" blur="12" color="#112244" opacity=".65"/></omavector:appearance></rect></g>
+<g transform="translate(520 20)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="outer-glow" blur="15" color="#ff8800" opacity=".7"/></omavector:appearance></rect></g>
+<g transform="translate(20 240)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="inner-shadow" dx="6" dy="8" blur="10" color="#203060" opacity=".7"/></omavector:appearance></rect></g>
+<g transform="translate(270 240)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="inner-glow" blur="14" color="#ffffff" opacity=".8"/></omavector:appearance></rect></g>
+<g transform="translate(520 240)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="feather" radius="20"/></omavector:appearance></rect></g>
+<g transform="translate(20 460)"><rect width="220" height="190" rx="10" fill="#324050"/><rect x="35" y="30" width="150" height="112" rx="24" fill="url(#color)" opacity=".8"><omavector:appearance><omavector:effect type="recolor" hue="85" saturation="65" lightness="10"/></omavector:appearance></rect></g>
+<g transform="translate(270 460)" opacity=".7"><rect width="220" height="190" fill="#324050"/><g mask="url(#mask)" clip-path="url(#clip)"><rect width="220" height="165" fill="url(#color)"/><circle cx="90" cy="80" r="48" fill="#ffbb66" style="mix-blend-mode:multiply"/></g></g>
+<g transform="translate(520 460)"><rect width="220" height="190" fill="#324050"/><rect x="30" y="35" width="140" height="100" rx="18" fill="#aa44cc"><omavector:appearance><omavector:effect type="recolor" hue="95" saturation="80" lightness="8"/><omavector:effect type="drop-shadow" dx="6" dy="9" blur="12" color="#0a2030" opacity=".7"/><omavector:effect type="blur" radius="2"/></omavector:appearance></rect></g>
+</svg>

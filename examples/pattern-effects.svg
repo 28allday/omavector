@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:omavector="https://omavector.app/ns" width="400" height="300" viewBox="0 0 400 300">
+<title>Grain, halftone, mezzotint and glass effects</title>
+<rect width="400" height="300" fill="#f4f1ea"/>
+<rect id="grain" x="24" y="24" width="160" height="110" fill="#2f6fb5"><omavector:appearance><omavector:effect type="grain" contrast="50" intensity="35" seed="1"/></omavector:appearance></rect>
+<ellipse id="halftone" cx="296" cy="79" rx="80" ry="55" fill="#c8452f"><omavector:appearance><omavector:effect type="halftone" angle="45" dotSize="8"/></omavector:appearance></ellipse>
+<rect id="mezzotint" x="24" y="166" width="160" height="110" rx="14" fill="#3d8f5a"><omavector:appearance><omavector:effect type="mezzotint" grain="3" strength="75"/></omavector:appearance></rect>
+<rect id="glass" x="216" y="166" width="160" height="110" fill="#8a4fb0" stroke="#1d1d1d" stroke-width="4"><omavector:appearance><omavector:effect type="glass" distortion="8" smoothness="10"/></omavector:appearance></rect>
+</svg>

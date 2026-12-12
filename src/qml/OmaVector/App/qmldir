@@ -1,0 +1,21 @@
+module OmaVector.App
+AppTitleBar 1.0 AppTitleBar.qml
+MenuSep 1.0 MenuSep.qml
+SMenuItem 1.0 SMenuItem.qml
+StatusBar 1.0 StatusBar.qml
+StyledMenu 1.0 StyledMenu.qml
+WorkspaceBar 1.0 WorkspaceBar.qml
+ScriptLibraryDialog 1.0 ScriptLibraryDialog.qml
+MacroDialog 1.0 MacroDialog.qml
+ColorSettingsDialog 1.0 ColorSettingsDialog.qml
+RecolorArtworkDialog 1.0 RecolorArtworkDialog.qml
+Solid3DDialog 1.0 Solid3DDialog.qml
+UserGuide 1.0 UserGuide.qml
+
+DocumentTabs 1.0 DocumentTabs.qml
+FilesDialog 1.0 FilesDialog.qml
+PackageDialog 1.0 PackageDialog.qml
+ShortcutsEditorDialog 1.0 ShortcutsEditorDialog.qml
+VariablesDialog 1.0 VariablesDialog.qml
+TransformEachDialog 1.0 TransformEachDialog.qml
+AssetExportDialog 1.0 AssetExportDialog.qml

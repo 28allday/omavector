@@ -1,0 +1,77 @@
+ocio_profile_version: 2
+name: Oma Design v1
+description: |
+  Shared display-referred design pipeline. D65 XYZ connection space.
+  Preserve SVG encoded-space blending; no film rendering or tone mapping.
+  This version is immutable. Changed transforms require a new config ID.
+search_path: ""
+strictparsing: true
+roles:
+  default: sRGB
+  color_picking: sRGB
+  cie_xyz_d65_interchange: CIE XYZ D65
+  data: Raw
+file_rules:
+  - !<Rule> {name: Default, colorspace: sRGB}
+displays:
+  sRGB:
+    - !<View> {name: Standard, colorspace: sRGB}
+    - !<View> {name: Grayscale, colorspace: Grayscale}
+  Display P3:
+    - !<View> {name: Standard, colorspace: Display P3}
+  Adobe RGB:
+    - !<View> {name: Standard, colorspace: Adobe RGB}
+active_displays: [sRGB, Display P3, Adobe RGB]
+active_views: [Standard, Grayscale]
+default_view_transform: Un-tone-mapped
+view_transforms:
+  - !<ViewTransform>
+    name: Un-tone-mapped
+    from_scene_reference: !<MatrixTransform> {}
+colorspaces:
+  - !<ColorSpace>
+    name: Raw
+    isdata: true
+    bitdepth: 32f
+display_colorspaces:
+  - !<ColorSpace>
+    name: CIE XYZ D65
+    bitdepth: 32f
+    encoding: display-linear
+  - !<ColorSpace>
+    name: Linear sRGB
+    bitdepth: 32f
+    encoding: display-linear
+    to_display_reference: !<MatrixTransform> {matrix: [0.4123907993, 0.3575843394, 0.1804807884, 0, 0.2126390059, 0.7151686788, 0.0721923154, 0, 0.0193308187, 0.1191947798, 0.9505321522, 0, 0, 0, 0, 1]}
+  - !<ColorSpace>
+    name: sRGB
+    bitdepth: 32f
+    encoding: sdr-video
+    to_display_reference: !<GroupTransform>
+      children:
+        - !<ExponentWithLinearTransform> {gamma: [2.4, 2.4, 2.4, 1], offset: [0.055, 0.055, 0.055, 0], style: linear}
+        - !<MatrixTransform> {matrix: [0.4123907993, 0.3575843394, 0.1804807884, 0, 0.2126390059, 0.7151686788, 0.0721923154, 0, 0.0193308187, 0.1191947798, 0.9505321522, 0, 0, 0, 0, 1]}
+  - !<ColorSpace>
+    name: Display P3
+    bitdepth: 32f
+    encoding: sdr-video
+    to_display_reference: !<GroupTransform>
+      children:
+        - !<ExponentWithLinearTransform> {gamma: [2.4, 2.4, 2.4, 1], offset: [0.055, 0.055, 0.055, 0], style: linear}
+        - !<MatrixTransform> {matrix: [0.4865709486, 0.2656676932, 0.1982172852, 0, 0.2289745641, 0.6917385218, 0.0792869141, 0, 0, 0.0451133819, 1.0439443689, 0, 0, 0, 0, 1]}
+  - !<ColorSpace>
+    name: Adobe RGB
+    bitdepth: 32f
+    encoding: sdr-video
+    to_display_reference: !<GroupTransform>
+      children:
+        - !<ExponentTransform> {value: [2.19921875, 2.19921875, 2.19921875, 1], style: mirror}
+        - !<MatrixTransform> {matrix: [0.5766690429, 0.1855582379, 0.1882286462, 0, 0.2973449753, 0.6273635663, 0.0752914585, 0, 0.0270313614, 0.0706888525, 0.9913375368, 0, 0, 0, 0, 1]}
+  - !<ColorSpace>
+    name: Grayscale
+    bitdepth: 32f
+    encoding: sdr-video
+    from_display_reference: !<GroupTransform>
+      children:
+        - !<MatrixTransform> {matrix: [0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1]}
+        - !<ExponentWithLinearTransform> {gamma: [2.4, 2.4, 2.4, 1], offset: [0.055, 0.055, 0.055, 0], style: linear, direction: inverse}

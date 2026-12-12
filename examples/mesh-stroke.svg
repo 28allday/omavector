@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <defs>
+    <meshgradient id="dusk" x="0" y="0" gradientUnits="userSpaceOnUse">
+      <meshrow>
+        <meshpatch>
+          <stop path="c 66,0 133,0 200,0" stop-color="#1B2A6B"/>
+          <stop path="c 0,50 0,100 0,150" stop-color="#3A4FA0"/>
+          <stop path="c -67,-30 -134,-30 -200,0" stop-color="#E8845A"/>
+          <stop path="c 0,-50 0,-100 0,-150" stop-color="#C24B7A"/>
+        </meshpatch>
+        <meshpatch>
+          <stop path="c 66,0 133,0 200,0" stop-color="#3A4FA0"/>
+          <stop path="c 0,50 0,100 0,150" stop-color="#6D5FB0"/>
+          <stop path="c -67,30 -134,30 -200,0" stop-color="#F2B166"/>
+        </meshpatch>
+      </meshrow>
+      <meshrow>
+        <meshpatch>
+          <stop path="c 0,50 0,100 0,150" stop-color="#E8845A"/>
+          <stop path="c -67,0 -134,0 -200,0" stop-color="#FFE0A3"/>
+          <stop path="c 0,-50 0,-100 0,-150" stop-color="#F7C77A"/>
+        </meshpatch>
+        <meshpatch>
+          <stop path="c 0,50 0,100 0,150" stop-color="#F2B166"/>
+          <stop path="c -67,0 -134,0 -200,0" stop-color="#FFD27F"/>
+        </meshpatch>
+      </meshrow>
+    </meshgradient>
+  </defs>
+  <rect id="sky" x="0" y="0" width="400" height="300" fill="url(#dusk) #C9805F"/>
+  <circle id="sun" cx="300" cy="190" r="34" fill="#FFF1C2" fill-opacity="0.9"/>
+  <path id="hills" d="M0,230 C60,200 120,240 180,220 C240,200 300,250 400,215 L400,300 L0,300 Z" fill="#2B1E3A"/>
+  <path id="meshStroke" d="M40 250 C120 180 260 300 360 220" fill="none" stroke="url(#dusk)" stroke-width="30" stroke-linecap="round"/>
+</svg>
