@@ -2,7 +2,7 @@
 
 pkgname=omavector
 pkgver=0.2.3
-pkgrel=1
+pkgrel=2
 pkgdesc='Vector illustration, typography and export'
 arch=('x86_64' 'aarch64')
 url='https://github.com/28allday/omavector'
@@ -15,7 +15,7 @@ options=('!debug' '!strip')
 depends=('gcc-libs' 'glibc' 'lcms2' 'qpdf' 'poppler' 'poppler-glib' 'poppler-data' 'glib2' 'cairo' 'librsvg' 'gdk-pixbuf2' 'hyphen' 'libwebp' 'icu'
          'fontconfig' 'libxkbcommon' 'libglvnd' 'vulkan-icd-loader' 'freetype2' 'harfbuzz' 'libpng' 'libjpeg-turbo'
          'zlib' 'zlib-ng' 'openssl' 'expat' 'bzip2' 'xz' 'zstd' 'hicolor-icon-theme' 'inter-font'
-         'qt6-base>=6.8' 'qt6-declarative>=6.8' 'qt6-svg' 'qt6-imageformats'
+         'qt6-base>=6.12' 'qt6-declarative>=6.12' 'qt6-svg' 'qt6-imageformats'
          'qt6-wayland' 'xdg-desktop-portal' 'ghostscript')
 makedepends=('gcc' 'make' 'pkgconf' 'python' 'patchelf' 'binutils' 'opencolorio' 'vulkan-headers')
 source=()

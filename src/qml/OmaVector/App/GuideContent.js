@@ -75,7 +75,7 @@ function sections(mono, accent) {
             + p("Window ▸ Reset Layout puts the panels back. Tab, pressed while the keyboard is on the Illustrate canvas, hides everything but the canvas; View ▸ Canvas Only does the same from any workspace, and Tab or Esc brings everything back. Preferences ▸ Interface density makes every control, bar and gap compact (the default), normal or comfortable.")
         ),
         topic("navigation", "Moving around the canvas",
-            ul([k("Zoom") + ": " + key("Ctrl") + " + wheel zooms at the pointer; " + key("Ctrl+0") + " fits the artboard, " + key("Ctrl+1") + " shows 100%; the zoom field in the status bar takes a number.",
+            ul([k("Zoom") + ": " + key("Ctrl") + " + wheel zooms at the pointer, and so does a two-finger pinch on a touchpad; " + key("Ctrl+0") + " fits the artboard, " + key("Ctrl+1") + " shows 100%; the zoom field in the status bar takes a number.",
                 k("Pan") + ": hold " + key("Space") + " and drag with any tool, or use the Hand tool (" + key("H") + "), or the wheel (Shift+wheel scrolls sideways).",
                 k("Rotate the view") + ": View ▸ Rotate View turns the canvas on screen in 15° steps (" + key("Alt+Ctrl+]") + " clockwise, " + key("Alt+Ctrl+[") + " anticlockwise); " + key("Alt+Ctrl+\\") + " or the ↻ in the status bar straightens it. The artwork is not rotated, only your view of it.",
                 k("Navigator") + ": click " + k("Navigator") + " in the status bar (or View ▸ Navigator) for a floating minimap with live viewport box and click-drag panning.",
@@ -94,6 +94,11 @@ function sections(mono, accent) {
             + p("In the Align panel, click " + k("Set Key") + " (double-accent outline on the canvas) to lock one object in place while the others align or distribute to it. Enter an exact pixel gap in " + k("Spacing") + " to distribute objects at a fixed distance.")
             + h3("Global Edit")
             + p("Choose Select ▸ Start Global Edit to highlight structurally matching objects across the document in dashed orange. Edit one shape, then click " + k("Sync to Matches") + " in the banner above the canvas to propagate the change to every match while keeping each match's own position.")
+            + h3("Right-click menus")
+            + ul(["Right-click an object for Cut, Copy, Paste, Duplicate, Delete, Group, Arrange, Rotate and Flip, Clipping Mask, Lock and Hide. With the Selection tool an object that is not selected is selected first; right-clicking empty canvas keeps the selection, so Paste and Select All are always to hand.",
+                  "Right-click a row in the Layers panel to rename, duplicate, delete, lock, hide, group or arrange it.",
+                  "Right-click any text box or number field, or text you are typing on the canvas, for Cut, Copy, Paste and Select All.",
+                  "Right-click a guide for its own menu (lock, colour, delete), and a document tab to close it, reorder it or move it to a new window."])
             + h3("Groups, order and layers")
             + p("Object ▸ Group (" + key("Ctrl+G") + ") keeps objects together; double-click a group to work inside it. Object ▸ Arrange moves things to the front or back. The Layers panel shows everything as a tree: click a row to select it, click the chevron beside a layer or group to open or close it, drag rows to reorder or into a group, click the eye to hide, the padlock to lock, double-click to rename. New objects go into the active layer, marked with a bar on the left. The bin at the foot of the panel deletes the selected objects; with no object selected it deletes the active layer. New Sublayer adds a layer inside the current one.")
         ),
